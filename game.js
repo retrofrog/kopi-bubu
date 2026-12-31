@@ -33,7 +33,7 @@ const tombol = (aksi, s, x = '') => `<button class="tbl utama" data-aksi="${aksi
 function layarJudul() {
   const s = baca(); S = hari ? S : null; // layar judul memakai latar gerobak
   tampil('judul', `<div class="gulir tengah">${ikon('p-bubu')}<h1>Kopi Bubu</h1><p>Kelola gerobak kopi milik Bubu sampai menjadi perusahaan kopi terbesar di Indonesia.</p></div>
-    <div class="bawahan">${s ? `<button class="tbl" data-aksi="ulang">Mulai dari awal</button>${tombol('lanjut', s.babak === 5 ? `Lanjutkan bulan ke-${s.bulan}` : s.babak === 4 ? `Lanjutkan minggu ke-${s.minggu}` : `Lanjutkan hari ke-${s.hari}`)}` : tombol('baru', 'Mulai bermain')}</div><div class="bawahan" style="padding-top:0"><button class="tbl" data-aksi="pilihBabak">Pilih babak</button></div>`);
+    <div class="bawahan">${s ? `<button class="tbl" data-aksi="ulang">Mulai dari awal</button>${tombol('lanjut', s.babak === 6 ? `Lanjutkan triwulan ke-${s.triwulan}` : s.babak === 5 ? `Lanjutkan bulan ke-${s.bulan}` : s.babak === 4 ? `Lanjutkan minggu ke-${s.minggu}` : `Lanjutkan hari ke-${s.hari}`)}` : tombol('baru', 'Mulai bermain')}</div><div class="bawahan" style="padding-top:0"><button class="tbl" data-aksi="pilihBabak">Pilih babak</button></div>`);
 }
 function layarYakin() { tampil('yakin', `<div class="gulir"><h2>Mulai dari awal?</h2><p>Permainanmu yang tersimpan akan dihapus dan tidak dapat dikembalikan.</p></div><div class="bawahan"><button class="tbl" data-aksi="judul">Batal</button>${tombol('baru', 'Hapus dan mulai')}</div>`); }
 
@@ -81,7 +81,7 @@ const BAGIAN = {
   alat: ['Alat', () => `<div class="kartu">${ikon('e-rusak')}<div class="teks">Servis gerobak<small>Kondisi ${Math.round(S.kondisi)}%. ${S.kondisi < D.rawat.parah ? 'Gerobak dapat rusak kapan saja.' : S.kondisi < D.rawat.jelek ? 'Kerja tim melambat 20%.' : 'Gerobak masih berfungsi dengan baik.'}</small>${batang(S.kondisi / 100, S.kondisi < D.rawat.parah ? 'm' : S.kondisi < D.rawat.jelek ? 'k' : '')}</div>${biayaServis(S) ? beli('servis', 'g', biayaServis(S)) : ''}</div><p>Alat di bawah ini cukup dibeli satu kali dan langsung digunakan.</p>` + Object.entries(D.upgrade).map(([k, u]) => `<div class="kartu ${S.up[k] ? 'aktif' : ''}">${ikon(ALAT[k])}<div class="teks">${u.nama}<small>${u.efek}</small></div>${S.up[k] ? '<div class="kanan">Dimiliki</div>' : beli('upgrade', k, u.harga)}</div>`).join('')],
 };
 function layarKelola() {
-  if (S.babak === 5) return layarKelola5(); if (S.babak === 4) return layarKelola4(); if (S.babak === 3) return layarKelola3();
+  if (S.babak === 6) return layarKelola6(); if (S.babak === 5) return layarKelola5(); if (S.babak === 4) return layarKelola4(); if (S.babak === 3) return layarKelola3();
   $('#main').classList.remove('menata'); if (S.babak === 2) return layarKelola2();
   // panel di samping atau di bawah adegan, jadi akibat pilihan langsung terlihat
   S.belanja ||= { kopi: 0, susu: 0, es: 0 }; if (!terbuka(S, tab)) tab = 'lokasi';
@@ -113,7 +113,7 @@ function evaluasi() {
   return L.gelas ? 'Penjualan hari ini lancar. Kerja yang bagus!' : 'Hari ini belum ada yang membeli. Mari kita coba lagi besok.';
 }
 function layarLaporan() {
-  if (L.babak === 5) return layarLaporan5(); if (L.babak === 4) return layarLaporan4(); if (L.babak === 3) return layarLaporan3();
+  if (L.babak === 6) return layarLaporan6(); if (L.babak === 5) return layarLaporan5(); if (L.babak === 4) return layarLaporan4(); if (L.babak === 3) return layarLaporan3();
   if (L.babak === 2) return layarLaporan2();
   const b = (n, v) => v ? `<div class="baris"><div>${n}</div><span class="angka ${v < 0 ? 'minus' : ''}">${rp(v)}</span></div>` : '', beda = L.ratingAkhir - L.ratingAwal, batal = L.mahal + L.pergi + L.penuh + L.habis;
   tampil('laporan', `<div class="gulir"><h2>Laporan hari ${L.nama}</h2><div class="untung ${L.untung < 0 ? 'rugi' : ''}">${ikon('koin')}<div>Untung bersih<b class="angka">${rp(L.untung)}</b></div></div>
@@ -158,7 +158,7 @@ function layarJeda() {
 let beres = []; // misi yang baru selesai
 function kembaliMain() { tutupLembar(); mode('main'); }
 function bukaGerobak() {
-  if (S.babak === 5) return bukaBulan(); if (S.babak === 4) return bukaMinggu(); $('#aPergi small').textContent = 'batal'; if (S.babak === 3) return bukaKafe();
+  if (S.babak === 6) return bukaTriwulan(); if (S.babak === 5) return bukaBulan(); if (S.babak === 4) return bukaMinggu(); $('#aPergi small').textContent = 'batal'; if (S.babak === 3) return bukaKafe();
   if (S.babak === 2) return bukaKios();
   delete S.belanja; delete S.kataDudu; simpan(); hari = new Hari(S); tokoh = []; teks = []; tertunda = null;
   $('#aAntre small').textContent = 'antre'; $('#aLaku small').textContent = 'terjual'; $('#stok').innerHTML = bahanBuka().map(b => `<div class="stokan" data-b="${b}">${ikon(b)}<b></b><button data-aksi="dadakan" data-k="${b}" aria-label="Beli 5 porsi ${D.bahan[b].nama}">+5<small>${rp(hari.hargaDadakan(b))}</small></button></div>`).join('');
@@ -166,7 +166,7 @@ function bukaGerobak() {
 }
 function aturLaju(n) { laju = n; document.querySelectorAll('#laju button').forEach(b => { b.classList.toggle('aktif', +b.dataset.n === n); b.setAttribute('aria-pressed', +b.dataset.n === n); }); }
 function selesaiHari() {
-  if (S.babak === 5) return selesaiBulan(); if (S.babak === 4) return selesaiMinggu(); if (S.babak === 3) return selesaiHari3();
+  if (S.babak === 6) return selesaiTriwulan(); if (S.babak === 5) return selesaiBulan(); if (S.babak === 4) return selesaiMinggu(); if (S.babak === 3) return selesaiHari3();
   if (S.babak === 2) return selesaiHari2();
   L = hari.tutupBuku(); hari = null; beres = S.bangkrut ? [] : selesaikanMisi(S); hariBaru(S); if (S.hari === 2) S.cuaca = 'cerah'; tokoh = [];
   if (perluPinjaman(S)) { pinjam(S); S.kataDudu = `Aku pinjamkan ${rp(D.pinjamanDudu)} supaya kamu dapat berjualan lagi. Kamu dapat mencicilnya dari hasil penjualan.`; }
@@ -178,17 +178,17 @@ const AKSI = {
   judul: layarJudul, ulang: layarYakin, suara() { bisu = !bisu; try { localStorage.setItem(SIMPAN + '-bisu', bisu ? '1' : '0'); } catch {} layarJeda(); },
   ulangMinggu() { try { localStorage.setItem(SIMPAN, localStorage.getItem(SIMPAN + '-minggu')); } catch {} AKSI.lanjut(); },
   baru() { batalPilih(); S = gameBaru(); try { localStorage.removeItem(SIMPAN + '-minggu'); } catch {} hari = null; uangTampil = S.uang; tab = 'lokasi'; mulaiTutor(); simpan(); layarKelola(); },
-  lanjut() { S = baca(); hari = null; uangTampil = S.uang; pilihD = null; pilihR = null; if (S.babak === 5) tuju('jakarta'); tab = S.babak === 5 ? 'wilayah' : S.babak === 4 ? 'cabang' : S.babak === 3 ? 'denah' : S.babak === 2 ? 'jadwal' : 'lokasi'; pilihPos = null; pilihSlot = null; batalPilih(); if ((S.babak === 5 ? S.bulan : S.babak === 4 ? S.minggu : S.hari) === 1) mulaiTutor(S.babak); layarKelola(); },
-  tab(e) { if (!(S.babak === 5 ? K5 : S.babak === 4 ? K4 : S.babak === 3 ? K3 : S.babak === 2 ? K2 : { terbuka }).terbuka(S, e.k)) return; keMenu = tab !== e.k; tab = e.k; delete S.kataDudu; layarKelola(); },
+  lanjut() { S = baca(); hari = null; uangTampil = S.uang; pilihD = null; pilihR = null; pilihV = null; if (S.babak === 5) tuju('jakarta'); tab = S.babak === 6 ? 'divisi' : S.babak === 5 ? 'wilayah' : S.babak === 4 ? 'cabang' : S.babak === 3 ? 'denah' : S.babak === 2 ? 'jadwal' : 'lokasi'; pilihPos = null; pilihSlot = null; batalPilih(); if ((S.babak === 6 ? S.triwulan : S.babak === 5 ? S.bulan : S.babak === 4 ? S.minggu : S.hari) === 1) mulaiTutor(S.babak); layarKelola(); },
+  tab(e) { if (!(S.babak === 6 ? K6 : S.babak === 5 ? K5 : S.babak === 4 ? K4 : S.babak === 3 ? K3 : S.babak === 2 ? K2 : { terbuka }).terbuka(S, e.k)) return; keMenu = tab !== e.k; tab = e.k; delete S.kataDudu; layarKelola(); },
   lokasi(e) { S.lokasi = e.k; tutorCatat.lokasi = true; kelolaLagi(); },
   stok(e) { const b = e.k, n = +e.n, k = beliBahan(S, b, n > 0 ? n : -Math.min(-n, S.belanja[b])); if (k) { S.belanja[b] += k; kelolaLagi(); } },
   biji(e) { if (S.biji !== e.k) { S.biji = e.k; S.belanja.kopi = 0; kelolaLagi(); } }, latih(e) { if (latih(S, e.k, e.n)) { BUNYI.beli(); kelolaLagi(); } }, servis() { if (servis(S)) { BUNYI.beli(); kelolaLagi(); } },
   cukupi() { const p = perkiraan(S); for (const b of bahanBuka()) { const k = butuhBahan(p, b) - S.stok[b]; if (k > 0) S.belanja[b] += beliBahan(S, b, k); } BUNYI.beli(); kelolaLagi(); },
   harga(e) { S.harga[e.k] = Math.max(1000, Math.min(30000, S.harga[e.k] + +e.n)); kelolaLagi(); },
   tim(e) { if (aturMasuk(S, e.k)) kelolaLagi(); }, promo(e) { if (beliPromo(S, e.k)) { BUNYI.beli(); kelolaLagi(); } }, upgrade(e) { if (beliUpgrade(S, e.k)) { BUNYI.beli(); kelolaLagi(); } },
-  buka: bukaGerobak, besok() { if (S.babak === 5) return besok5(); if (S.babak === 4) return besok4(); if (S.babak === 3) return besok3(); if (S.babak === 2) return besok2(); if (S.bangkrut) layarBangkrut(); else if (beres.length) layarMisi(); else { if (S.misi > 2 && layar === 'laporan') tab = 'lokasi'; layarKelola(); } }, laju(e) { aturLaju(+e.n); }, dadakan(e) { if (hari && layar === 'main') hari.beliDadakan(e.k); },
+  buka: bukaGerobak, besok() { if (S.babak === 6) return besok6(); if (S.babak === 5) return besok5(); if (S.babak === 4) return besok4(); if (S.babak === 3) return besok3(); if (S.babak === 2) return besok2(); if (S.bangkrut) layarBangkrut(); else if (beres.length) layarMisi(); else { if (S.misi > 2 && layar === 'laporan') tab = 'lokasi'; layarKelola(); } }, laju(e) { aturLaju(+e.n); }, dadakan(e) { if (hari && layar === 'main') hari.beliDadakan(e.k); },
   pilih(e) {
-    const s = hari?.pilih(+e.n); if (!s) return; kembaliMain(); const y = S.babak > 2 ? H * .3 : kios ? H * .24 : tataGerobak().y - 214, k = s.split(' '), n = ['sempit', 'kafe', 'peta', 'nusa'].includes(tata) && s.length > 32 ? Math.ceil(k.length / 2) : k.length; // dua baris di layar sempit
+    const s = hari?.pilih(+e.n); if (!s) return; kembaliMain(); const y = S.babak > 2 ? H * .3 : kios ? H * .24 : tataGerobak().y - 214, k = s.split(' '), n = ['sempit', 'kafe', 'peta', 'nusa', 'gedung'].includes(tata) && s.length > 32 ? Math.ceil(k.length / 2) : k.length; // dua baris di layar sempit
     apung(W / 2, y - (n < k.length ? 26 : 0), k.slice(0, n).join(' '), '#ffd042', 3.4); if (n < k.length) apung(W / 2, y, k.slice(n).join(' '), '#ffd042', 3.4);
   },
   tamat() { S.tamat = true; simpan(); BUNYI.menang(); layarTamat(); }, bebas: layarKelola,
@@ -209,7 +209,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden && lay
 const apung = (x, y, s, w = '#fff', lama = 1.3) => teks.push({ x, y, s, w, t: 0, lama });
 const lewat = (tipe, s) => { if (tokoh.filter(o => o.lewat).length < 5) tokoh.push({ id: 'l' + Math.random(), tipe, warna: Math.random() * 2 | 0, x: W + 60, y: 0, pulang: true, arah: -1, kata: s, lewat: true }); };
 function kejadian(a) {
-  if (S.babak === 5) return kejadian5(a); if (S.babak === 4) return kejadian4(a); if (S.babak === 3) return kejadian3(a);
+  if (S.babak === 6) return kejadian6(a); if (S.babak === 5) return kejadian5(a); if (S.babak === 4) return kejadian4(a); if (S.babak === 3) return kejadian3(a);
   if (S.babak === 2) return kejadian2(a);
   const o = a.p && tokoh.find(o => o.id === a.p.id), pergi = (kata, x = {}) => o && Object.assign(o, { antre: null, pulang: true, arah: 1, kata, ...x });
   switch (a.k) {
@@ -224,8 +224,8 @@ function kejadian(a) {
 }
 function isi(e, s) { if (e.textContent !== String(s)) e.textContent = s; }
 function hud() {
-  if (!S) return; isi($('#uang'), S.babak === 5 ? pendek5(S.uang) : W * Z < 431 && Math.abs(uangTampil) >= (W * Z < 260 ? 1e7 : 1e8) ? jt(uangTampil) : rp(uangTampil)); isi($('#rating'), S.babak > 3 ? Math.round(S.merek) : des(S.rating)); $('#uang').parentElement.classList.toggle('minus', S.uang < 0); const gm = $('#rating').previousElementSibling, sr = S.babak > 3 ? 'assets/i-promo.webp' : 'assets/bintang.webp'; if (gm.getAttribute('src') !== sr) { gm.src = sr; gm.alt = S.babak > 3 ? 'Kekuatan merek' : 'Rating'; } $('#waktu').style.display = $('#btnJeda').style.display = hari ? '' : 'none'; if (!hari) return;
-  const f = Math.min(1, hari.t / (hari.lama || D.lamaHari)), j = 7 + f * (hari.lama ? 14 : 10), c = hari.catat; $('#waktu i').style.width = f * 100 + '%'; if (S.babak === 5) return hud5(); if (S.babak === 4) return hud4();
+  if (!S) return; isi($('#uang'), S.babak === 6 ? pendek6(S.uang) : S.babak === 5 ? pendek5(S.uang) : W * Z < 431 && Math.abs(uangTampil) >= (W * Z < 260 ? 1e7 : 1e8) ? jt(uangTampil) : rp(uangTampil)); isi($('#rating'), S.babak === 6 ? Math.round(S.percaya) : S.babak > 3 ? Math.round(S.merek) : des(S.rating)); $('#uang').parentElement.classList.toggle('minus', S.uang < 0); const gm = $('#rating').previousElementSibling, sr = S.babak > 3 ? 'assets/i-promo.webp' : 'assets/bintang.webp'; if (gm.getAttribute('src') !== sr) { gm.src = sr; gm.alt = S.babak > 3 ? S.babak === 6 ? 'Kepercayaan investor' : 'Kekuatan merek' : 'Rating'; } $('#waktu').style.display = $('#btnJeda').style.display = hari ? '' : 'none'; if (!hari) return;
+  const f = Math.min(1, hari.t / (hari.lama || D.lamaHari)), j = 7 + f * (hari.lama ? 14 : 10), c = hari.catat; $('#waktu i').style.width = f * 100 + '%'; if (S.babak === 6) return hud6(); if (S.babak === 5) return hud5(); if (S.babak === 4) return hud4();
   isi($('#waktu span'), hari.buka ? `${String(j | 0).padStart(2, '0')}.${j % 1 < .5 ? '00' : '30'}` : 'Tutup'); isi($('#aLaku span'), c.gelas); isi($('#aAntre span'), hari.antre.length); isi($('#aPergi span'), c.pergi + c.mahal + c.habis + c.penuh);
   if (S.babak === 3) return hud3();
   if (S.babak === 2) return hud2();
@@ -238,7 +238,7 @@ function maju(dt) { // dt dalam detik permainan
   if (S) { uangTampil += (S.uang - uangTampil) * Math.min(1, dt / laju * 10); if (Math.abs(S.uang - uangTampil) < 60) uangTampil = S.uang; }
   if (hari && layar === 'main' && !langkahTutor()) {
     hari.langkah(dt); for (const a of hari.acara.splice(0)) kejadian(a);
-    if (S.babak === 5) {} else if (S.babak === 4) gerak4(dt); else if (S.babak === 3) gerak3(dt); else if (S.babak === 2) gerak2(dt); else for (const o of tokoh) {
+    if (S.babak > 4) {} else if (S.babak === 4) gerak4(dt); else if (S.babak === 3) gerak3(dt); else if (S.babak === 2) gerak2(dt); else for (const o of tokoh) {
       if (o.pulang) { o.y = o.lewat ? garisTanah() + 34 : tempat(0, D.antreMaks).y; o.x += o.arah * (o.lewat ? 95 : 130) * dt; o.jalan = true; continue; }
       const u = tempat(hari.antre.indexOf(o.antre), D.antreMaks), dx = u.x - o.x, v = 330 * dt; o.y = u.y; o.jalan = Math.abs(dx) > 2; o.x += Math.abs(dx) < v ? dx : Math.sign(dx) * v;
     }
@@ -248,7 +248,7 @@ function maju(dt) { // dt dalam detik permainan
   for (const q of teks) q.t += dt / laju; teks = teks.filter(q => q.t < q.lama);
 }
 function gambar() {
-  perbaruiPetak(); perbaruiPeta(); perbaruiNusa(); if (S?.babak === 5) return gambar5(); if (S?.babak === 4) return gambar4(); if (S?.babak === 3) return gambar3(); kios = S?.babak === 2; if (kios) return gambar2();
+  perbaruiPetak(); perbaruiPeta(); perbaruiNusa(); perbaruiLantai(); if (S?.babak === 6) return gambar6(); if (S?.babak === 5) return gambar5(); if (S?.babak === 4) return gambar4(); if (S?.babak === 3) return gambar3(); kios = S?.babak === 2; if (kios) return gambar2();
   const q = S || { up: {}, cuaca: 'cerah', lokasi: 'kampus' }, jam = hari ? Math.min(1, hari.t / D.lamaHari) : .1, kru = hari ? hari.kru : [{ k: 'bubu' }, ...(S ? masuk(S) : []).map(k => ({ k }))];
   gambarLatar(q.cuaca, waktu, q.lokasi); gambarAwan(q.cuaca, waktu);
   for (const o of tokoh) if (o.lewat) gambarPembeli(o, waktu, .84);

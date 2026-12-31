@@ -2,7 +2,7 @@
 
 Mainkan di ponsel atau PC: https://retrofrog.github.io/kopi-bubu/
 
-Game tycoon tentang Bubu si panda yang merintis usaha kopi. Permainan ini berisi Babak 1 (gerobak pinggir jalan), Babak 2 (kios), Babak 3 (coffee shop), Babak 4 (jaringan cabang), dan Babak 5 (jaringan nasional).
+Game tycoon tentang Bubu si panda yang merintis usaha kopi. Permainan ini berisi Babak 1 (gerobak pinggir jalan), Babak 2 (kios), Babak 3 (coffee shop), Babak 4 (jaringan cabang), Babak 5 (jaringan nasional), dan Babak 6 (perusahaan raksasa).
 
 Buka `index.html` di browser untuk bermain. Game ini tidak perlu dipasang.
 
@@ -16,6 +16,8 @@ Di Babak 4, satu giliran adalah satu minggu. Pemain membuka cabang di peta kota,
 
 Di Babak 5, satu giliran adalah satu bulan. Pemain membuka gerai sendiri dan waralaba di sembilan wilayah Indonesia, menugaskan direktur, memperluas kebun mitra, membangun roastery, menyesuaikan racikan dengan selera yang berubah, memilih satu program setiap bulan, serta menghadapi Senin Group.
 
+Di Babak 6, satu giliran adalah satu triwulan. Pemain memimpin empat divisi dari kantor pusat, menjual saham di bursa, menepati janji laba kepada investor, membeli perusahaan lain, dan mempertahankan perusahaan dari Senin Group sampai cerita berakhir.
+
 ## Isi folder
 
 - `data.js`: semua angka, misi, lokasi, karyawan, dan kejadian.
@@ -26,11 +28,12 @@ Di Babak 5, satu giliran adalah satu bulan. Pemain membuka gerai sendiri dan war
 - `data3.js`, `mesin3.js`, `game3.js`: angka, aturan, dan layar untuk Babak 3.
 - `data4.js`, `mesin4.js`, `game4.js`: angka, aturan, dan layar untuk Babak 4.
 - `data5.js`, `mesin5.js`, `game5.js`: angka, aturan, dan layar untuk Babak 5.
-- `alat/simulasi2.js`, `alat/simulasi3.js`, `alat/simulasi4.js`, dan `alat/simulasi5.js`: simulasi keseimbangan untuk babak yang sesuai.
+- `data6.js`, `mesin6.js`, `game6.js`: angka, aturan, dan layar untuk Babak 6.
+- `alat/simulasi2.js`, `alat/simulasi3.js`, `alat/simulasi4.js`, `alat/simulasi5.js`, dan `alat/simulasi6.js`: simulasi keseimbangan untuk babak yang sesuai.
 - `alat/simulasi.js`: menamatkan game berkali-kali untuk mengecek keseimbangan. Jalankan `node alat/simulasi.js` setelah mengubah `data.js`.
 - `alat/uji_bahasa.js`: memeriksa kata tidak baku. Jalankan `node alat/uji_bahasa.js` setelah mengubah teks.
-- `alat/uji_main.js`, `alat/uji_main2.js`, `alat/uji_main3.js`, `alat/uji_main4.js`, dan `alat/uji_main5.js`: memainkan setiap babak lewat tombol di layar. Cara menjalankannya tertulis di dalam berkas.
-- `alat/uji_layar.js`: membuka semua layar kelima babak pada 13 ukuran, dari ponsel kecil sampai PC lebar, lalu mencari isi yang terpotong atau sulit ditekan.
+- `alat/uji_main.js`, `alat/uji_main2.js`, `alat/uji_main3.js`, `alat/uji_main4.js`, `alat/uji_main5.js`, dan `alat/uji_main6.js`: memainkan setiap babak lewat tombol di layar. Cara menjalankannya tertulis di dalam berkas.
+- `alat/uji_layar.js`: membuka semua layar keenam babak pada 13 ukuran, dari ponsel kecil sampai PC lebar, lalu mencari isi yang terpotong atau sulit ditekan.
 
 ## Membuat gambar
 

@@ -64,11 +64,22 @@ const TUTOR5 = [
   { di: 'kelola', sorot: '.program', beres: () => !!S.pilihan, kata: 'Setiap bulan direksi menawarkan tiga program gratis, dan kamu hanya boleh memilih satu. Pilih yang paling kamu perlukan.' },
   { di: 'kelola', sorot: '[data-aksi=buka]', beres: () => !!hari, kata: 'Rencana sudah lengkap. Jalankan bulan ini!' },
 ];
+// Babak 6: perusahaan terbuka
+const TUTOR6 = [
+  { di: 'kelola', kata: 'Selamat datang di kantor pusat, Bubu! Setiap lantai adalah satu divisi, dan satu giliran adalah satu triwulan, yaitu tiga bulan.' },
+  { di: 'kelola', sorot: '#lantai6 [data-k=digital]', beres: () => pilihV === 'digital', kata: 'Lantai aplikasi belum memiliki pemimpin. Tekan lantai itu.' },
+  { di: 'kelola', sorot: '[data-aksi=angkat6][data-k=koko]', beres: () => S.div.digital.kepala === 'koko', kata: 'Setiap divisi memerlukan dua keahlian tertentu. Dari direktur yang belum bertugas, Koko cukup cocok di sini. Pilih Koko.' },
+  { di: 'kelola', sorot: '[data-aksi=dana][data-k=digital][data-n="1"]', beres: () => S.div.digital.dana > 1, kata: 'Dana pengembangan membuat divisi tumbuh. Tambahkan dana untuk aplikasi.' },
+  { di: 'kelola', sorot: '.kira', kata: 'Perhatikan perkiraan laba. Dana yang besar mengurangi laba sekarang, tetapi memperbesar perusahaan nanti. Jangan sampai uang kita habis.' },
+  { di: 'kelola', sorot: '[data-aksi=tab][data-k=keuangan]', beres: () => tab === 'keuangan', kata: 'Sekarang buka bagian Keuangan.' },
+  { di: 'kelola', sorot: '.janjiP', kata: 'Setelah masuk bursa, kita harus menjanjikan laba kepada investor setiap triwulan. Janji yang berani lebih menguntungkan jika ditepati, tetapi berbahaya jika meleset.' },
+  { di: 'kelola', sorot: '[data-aksi=buka]', beres: () => !!hari, kata: 'Kita siap memimpin. Jalankan triwulan ini!' },
+];
 let langkahDaftar = TUTOR; // berganti saat babak berganti
 let tutorKe = -1, tutorCatat = {};
 const tutorAktif = () => tutorKe >= 0 && tutorKe < langkahDaftar.length;
 const langkahTutor = () => { const l = langkahDaftar[tutorKe]; return l && l.di === layar && (!l.tunggu || l.tunggu()) ? l : null; };
-function mulaiTutor(babak) { langkahDaftar = babak === 5 ? TUTOR5 : babak === 4 ? TUTOR4 : babak === 3 ? TUTOR3 : babak === 2 ? TUTOR2 : TUTOR; tutorKe = 0; tutorCatat = {}; }
+function mulaiTutor(babak) { langkahDaftar = babak === 6 ? TUTOR6 : babak === 5 ? TUTOR5 : babak === 4 ? TUTOR4 : babak === 3 ? TUTOR3 : babak === 2 ? TUTOR2 : TUTOR; tutorKe = 0; tutorCatat = {}; }
 function sembunyiTutor() { $('#tutor').classList.remove('ada'); }
 function perbaruiTutor() {
   if (!tutorAktif()) return sembunyiTutor();
@@ -76,7 +87,7 @@ function perbaruiTutor() {
   const l = langkahTutor(); if (!l) return sembunyiTutor();
   if (l.tab && tab !== l.tab) { tab = l.tab; layarKelola(); }
   const T = $('#tutor'), s = $('#sorot'), k = $('#kataTutor'), W0 = innerWidth, H0 = innerHeight, e = l.sorot && document.querySelector(l.sorot);
-  if (T.dataset.ke !== langkahDaftar.length + '-' + tutorKe) { T.dataset.ke = langkahDaftar.length + '-' + tutorKe; k.querySelector('p').textContent = l.kata; k.querySelector('.tbl').style.display = l.beres ? 'none' : ''; e?.scrollIntoView({ block: 'center' }); if (!l.beres) k.querySelector('.tbl').focus({ preventScroll: true }); }
+  if (T.dataset.ke !== langkahDaftar.length + '-' + tutorKe) { T.dataset.ke = langkahDaftar.length + '-' + tutorKe; k.querySelector('p').textContent = l.kata; k.querySelector('.tbl').style.display = l.beres ? 'none' : ''; if (e && !e.closest('#adegan')) e.scrollIntoView({ block: 'center' }); if (!l.beres) k.querySelector('.tbl').focus({ preventScroll: true }); }
   T.classList.add('ada'); const b = e ? e.getBoundingClientRect() : { left: W0 / 2, top: H0 / 2, width: 0, height: 0 }, p = e ? 5 : 0;
   s.style.boxShadow = e ? '' : '0 0 0 9999px #3b1f3f59'; Object.assign(s.style, { left: b.left - p + 'px', top: b.top - p + 'px', width: b.width + p * 2 + 'px', height: b.height + p * 2 + 'px' });
   const kw = k.offsetWidth, kh = k.offsetHeight; let x = b.left + b.width / 2 - kw / 2, y = b.top - kh - 18;

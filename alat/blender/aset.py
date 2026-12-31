@@ -483,10 +483,42 @@ def kantor_bubu(p):
 def e_badai(p): [ball('#7f8db0', p, (x, 0, z), (r, r * .7, r * .85)) for x, z, r in ((-.42, 1.0, .32), (.42, 1.0, .32), (0, 1.15, .43))]; box('#7f8db0', p, (0, -.05, .92), (1.0, .4, .3), r=.14, line=0); plate(KUNING, p, [(-.02, .75), (.26, .75), (.1, .42), (.28, .42), (-.14, -.1), (0, .28), (-.2, .28)], .12, (0, -.1, 0), line=.03)
 def e_naik(p): [box(c, p, (-.5 + i * .4, 0, h / 2), (.3, .3, h), r=.04, line=.03) for i, (h, c) in enumerate(((.35, HIJAU), (.6, KUNING), (.95, MERAH)))]; tube(GELAP, p, [(-.65, -.2, .55), (-.1, -.2, .85), (.55, -.2, 1.35)], .05, line=0); plate(GELAP, p, [(-.2, -.02), (.12, .28), (.16, -.14)], .08, (.55, -.2, 1.32), line=0)
 
+# ================= babak 6: kantor pusat =================
+LANTAI = 3.05 # tinggi satu lantai
+def gedung(p): # lima lantai dilihat dari depan tanpa dinding muka: lobi, kopi kemasan, aplikasi, luar negeri, ruang direktur utama
+    w, warna = 12.4, ('#fbe6c8', '#dff0e2', '#e3e8f8', '#d9eef7', '#fbe0dc')
+    for i in range(5):
+        z = i * LANTAI; box(warna[i], p, (0, 1.5, z + 1.55), (w, .2, 2.9), r=.02, line=.02); box(KAYU2 if i % 2 == 0 else '#8f97b5', p, (0, .62, z + .02), (w + .5, 1.9, .2), r=.05)
+        for e in (-1, 1): box(HIJAU2, p, (e * (w / 2 + .14), .6, z + 1.55), (.32, 1.95, 3.05), r=.05)
+        box(warna[i], p, (0, 1.36, z + .4), (w - .1, .06, .6), r=.02, line=0); box(KAYU, p, (0, 1.32, z + .74), (w - .1, .08, .08), r=.02, line=.014)
+        for x in ((-3.9, 3.9) if i in (0, 4) else (-4.6, -1.5, 1.6)): jendela(p, x, z + 1.75, 1.5, 1.25, y=1.36)
+    for i in range(1, 5): box(ABU, p, (5.15, 1.3, i * LANTAI + 1.2), (1.25, .12, 2.2), r=.04); box(ABU2, p, (5.15, 1.22, i * LANTAI + 1.16), (.05, .03, 2.0), r=.01, line=0)
+    box(HIJAU, p, (0, .65, 5 * LANTAI + .1), (w + .9, 2.2, .36), r=.08); box(HIJAU2, p, (0, .3, 5 * LANTAI + .95), (5.2, .5, 1.3), r=.14); biji(p, (0, -.02, 5 * LANTAI + .95), 1.5); [plate(MERAH, p, HEART(.26), .05, (e * 1.6, .03, 5 * LANTAI + .98), line=.016) for e in (-1, 1)]
+    # lobi dan gerai contoh
+    box(HIJAU, p, (-3.6, .2, .62), (3.0, .8, 1.05), r=.06); box(KAYU, p, (-3.6, .15, 1.18), (3.2, 1.0, .12), r=.04); espresso(empty('a', p, (-4.3, .1, 1.24))); mesin_kasir(empty('b', p, (-2.8, .0, 1.24))); sofa(empty('c', p, (3.6, .3, .12))); tanaman(empty('d', p, (5.6, .1, .12))); pintu(p, .4, 1.5, 2.2, HIJAU, 1.34)
+    # pabrik kemasan
+    z = LANTAI + .12; box(ABU2, p, (-1.6, .2, z + .55), (6.6, .7, .22), r=.08); [box(GELAP, p, (x, .2, z + .22), (.14, .5, .44), r=.02, line=.016) for x in (-4.6, -2.6, -.6, 1.4)]
+    for i, x in enumerate((-3.9, -2.4, -.9, .6)): b_kopi(empty('k', p, (x, .1, z + .68)))
+    box(MERAH, p, (3.0, .5, z + .95), (1.5, 1.0, 1.85), r=.1); box(KACA, p, (3.0, -.02, z + 1.25), (.9, .05, .6), r=.04, line=.02); [i_stok(empty('s', p, (-5.4, .3, z + h))) for h in (0, 1.0)]
+    # ruang aplikasi
+    z = 2 * LANTAI + .12
+    for x in (-4.3, -1.5, 1.3): meja_kerja(empty('m', p, (x, .3, z)))
+    box(GELAP, p, (3.5, 1.1, z + 1.6), (1.5, .1, 1.3), r=.05); [box(c, p, (3.05 + i * .3, 1.02, z + 1.15 + h / 2), (.2, .03, h), r=.01, line=0) for i, (h, c) in enumerate(((.3, MERAH), (.5, KUNING), (.75, HIJAU), (.95, BIRU)))]
+    # ruang luar negeri
+    z = 3 * LANTAI + .12; meja_besar(empty('n', p, (-2.6, .3, z))); o = empty('o', p, (1.6, .3, z)); lathe(KAYU2, o, [(0, 0), (.42, 0), (.34, .1), (.08, .16), (.08, .5), (0, .5)], sy=1); ball(BIRU, o, (0, 0, 1.12), (.62, .62, .62)); [ball('#8fd08a', o, (x, -.42, y), (a, .2, b), line=0) for x, y, a, b in ((-.2, 1.3, .24, .18), (.18, .98, .2, .26), (-.28, .85, .14, .12))]; rak_buku(empty('r', p, (3.6, .8, z)))
+    # ruang direktur utama
+    z = 4 * LANTAI + .12; meja_besar(empty('q', p, (0, .1, z))); tanaman(empty('t', p, (-5.3, .3, z))); rak_buku(empty('u', p, (-2.0, 1.0, z))); lampu_hias(empty('v', p, (2.4, .6, z)))
+def papan_bursa(p): box(KAYU2, p, (0, 0, .5), (.3, .3, 1.0), r=.03); box(HIJAU2, p, (0, -.05, 2.1), (4.6, .24, 2.6), r=.12); box('#25374a', p, (0, -.19, 2.1), (4.2, .04, 2.2), r=.05, line=.016)
+def i_saham(p): box('#25374a', p, (0, 0, .68), (1.35, .12, 1.15), r=.08); tube(KUNING, p, [(-.5, -.1, .4), (-.2, -.1, .68), (.05, -.1, .52), (.48, -.1, 1.02)], .06, line=.014); plate(KUNING, p, [(-.16, 0), (.16, 0), (0, .24)], .05, (.5, -.1, 1.0), (0, .7, 0), line=.014)
+def i_divisi(p): box(HIJAU, p, (0, 0, 1.05), (.6, .3, .4), r=.06); tube(GELAP, p, [(0, .05, .85), (0, .05, .62)], .04, line=0); tube(GELAP, p, [(-.5, .05, .62), (.5, .05, .62)], .04, line=0); [(tube(GELAP, p, [(x, .05, .62), (x, .05, .42)], .04, line=0), box(c, p, (x, 0, .25), (.42, .3, .38), r=.06)) for x, c in ((-.5, MERAH), (0, KUNING), (.5, BIRU))]
+def i_akuisisi(p): kantor(1.75, '#f3ead8', HIJAU, 1.1, 2)(empty('a', p, (-.42, .1, 0))); kantor(1.3, '#e6dff5', '#7a63ad', .8, 2)(empty('b', p, (.62, -.2, 0)))
+def menara_senin(p): kantor(8.0, '#e6dff5', '#7a63ad', 4.0, 4)(p); box('#7a63ad', p, (0, .2, 8.65), (2.7, .5, 1.1), r=.12); plate(KUNING, p, [(-.5, 0), (.5, 0), (.62, .5), (.28, .22), (0, .62), (-.28, .22), (-.62, .5)], .08, (0, -.1, 8.4), line=.02)
+
 # nama: (pembuat, lebar, tinggi, jarak tanah ke tepi bawah), dalam satuan yang sama dengan karakter
 BENDA = {
     'gerobak-belakang': (gerobak_belakang, 5.4, 4.6, .3), 'gerobak-depan': (gerobak_depan, 5.4, 4.6, .3), 'gerobak-atap': (gerobak_atap, 5.4, 4.6, .3),
     'gerobak-lawan': (gerobak_lawan, 5.4, 4.6, .3), 'e-sakit': (e_sakit, 1.6, 1.4, .12), 'e-wisata': (e_wisata, 3.1, 1.9, .15), 'e-rusak': (e_rusak, 2.3, 1.35, .12), 'cicilan': (cicilan, 1.45, 1.5, .08),
+    'gedung': (gedung, 14.2, 18.2, .5), 'papan-bursa': (papan_bursa, 5.0, 3.7, .15), 'i-saham': (i_saham, 1.6, 1.4, .05), 'i-divisi': (i_divisi, 1.65, 1.4, .05), 'i-akuisisi': (i_akuisisi, 2.3, 2.6, .3), 'menara-senin': (menara_senin, 5.0, 9.8, .3),
     'nusantara': (nusantara, 28.6, 10.4, .5), 'roastery': (roastery, 5.4, 4.9, .3), 'kebun': (kebun, 5.2, 2.3, .6), 'kapal': (kapal, 4.5, 2.6, .12), 'kantor-bubu': (kantor_bubu, 6.4, 10.3, .3), 'e-badai': (e_badai, 1.7, 1.85, .15), 'e-naik': (e_naik, 1.7, 1.75, .1),
     'rumah0': (rumah('#ffe7c9', MERAH, HIJAU2), 3.2, 3.3, .15), 'rumah1': (rumah('#dcecf7', '#6f97d8', KAYU2), 3.2, 3.3, .15), 'mal': (mal, 5.8, 3.8, .2), 'pasar': (pasar, 5.0, 2.7, .45), 'pantai': (pantai, 6.4, 3.3, .45), 'rs': (rumahsakit, 4.4, 4.0, .15),
     'cab-kerja': (cabang_toko(BIRU, '#4a5a86', _lap), 4.2, 4.0, .2), 'cab-keluarga': (cabang_toko('#ffb84d', MERAH2, _balon), 4.2, 4.6, .2), 'cab-hangat': (cabang_toko(MERAH, HIJAU2, _hati), 4.2, 4.1, .2), 'cab-cepat': (cabang_toko(HIJAU, KAYU2, _gelas), 4.2, 4.5, .2), 'cab-senin': (toko('#e6dff5', '#7a63ad', '#4a4468'), 4.3, 3.8, .15),

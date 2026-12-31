@@ -18,7 +18,7 @@ function benda(c, n, x, y, k = 1, balik = false) {
 // ---------- ukuran dan tata letak ----------
 let W = 800, H = 400, Z = 1, R = 1, tata = 'lebar', kios = false; // dekat: layar mengatur. sempit: ponsel tegak. lebar: lainnya.
 function ukur(dekat = false) {
-  if (S?.babak === 5) return ukurNusa(); if (S?.babak === 4) return ukurPeta(); if (S?.babak === 3) return ukurKafe();
+  if (S?.babak === 6) return ukurGedung(); if (S?.babak === 5) return ukurNusa(); if (S?.babak === 4) return ukurPeta(); if (S?.babak === 3) return ukurKafe();
   const b = cv.getBoundingClientRect(); R = Math.min(2, devicePixelRatio || 1); if (!b.width || !b.height) return;
   tata = dekat ? 'dekat' : b.width / b.height < 1.25 ? 'sempit' : 'lebar';
   if (kios) Z = tata === 'dekat' ? Math.min(b.width / 440, b.height / 335) : tata === 'sempit' ? Math.min(b.height / 560, b.width / 440) : Math.min(b.height / 400, b.width / 930);
