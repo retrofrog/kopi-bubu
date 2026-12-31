@@ -17,14 +17,15 @@ const K6 = (() => {
   const kecocokan = (S, d, k = S.div[d].kepala) => k ? jumlah(E.divisi[d].cocok, a => S.direktur[k][a]) / 2 : 0;
   const seninAktif = S => terbuka(S, 'pesaing') && !S.menang;
   const tren = (S, d) => { const q = E.divisi[d]; return (1 + q.siklus * E.ekonomi[S.ekonomi].efek) * (q.kurs ? S.kurs : 1) * (['gerai', 'kemasan'].includes(d) && seninAktif(S) ? 1 - S.kuat * E.senin.tekan : 1); };
-  const sinergi = (S, d) => jumlah(PT, k => S.pt[k].punya && E.perusahaan[k].bantu === d ? E.perusahaan[k].margin || 0 : 0);
+  const sinergi = (S, d) => jumlah(PT, k => S.pt[k].punya && !S.pt[k].sakit && E.perusahaan[k].bantu === d ? E.perusahaan[k].margin || 0 : 0);
   const biayaDana = (S, d, n = S.div[d].dana) => n * (E.dana.tetap + S.div[d].skala * E.dana.skala), sasaranMutu = (S, d) => batas(26 + kecocokan(S, d) * 9 + S.budaya * .25 - S.div[d].dana * 3, 5, 100);
   const pertumbuhan = (S, d) => { const v = S.div[d], q = E.divisi[d], h = kepala(S, d); return v.dana * (E.dana.tumbuh + v.skala * E.dana.laju) * Math.max(0, 1 - v.skala / q.pasar) * (.7 + (h ? h.tumbuh : 0) * .1) * v.mutu / 60; };
   const bunga = S => S.hutang * (E.obligasi.bunga + .05 * Math.min(1, S.hutang / Math.max(1, S.nilai))), biayaKaryawan = (S, n = S.karyawan) => E.karyawan[n].biaya * totalSkala(S), biayaKampanye = S => .8 + totalSkala(S) * E.senin.kampanye, biayaKantor = S => 1 + totalSkala(S) * .018;
+  const bebanPT = S => jumlah(PT, k => S.pt[k].sakit ? E.perusahaan[k].harga * E.akuisisi.rugi : 0), biayaPerbaiki = k => E.perusahaan[k].harga * E.akuisisi.perbaiki;
   function perkiraan(S) {
     const div = {}; let omzet = 0, laba = 0, dana = 0;
     for (const d of DIV) { const v = S.div[d], h = kepala(S, d), o = v.skala * tren(S, d) * (.75 + v.mutu / 200), m = E.divisi[d].margin + (v.mutu - 50) * .0014 + (h ? (h.hemat - 2) * .01 : -.05) + sinergi(S, d); div[d] = { omzet: o, laba: o * m, dana: biayaDana(S, d), margin: m, tumbuh: pertumbuhan(S, d) }; omzet += o; laba += o * m; dana += div[d].dana; }
-    const b = bunga(S), kr = biayaKaryawan(S), kp = S.kampanye && seninAktif(S) ? biayaKampanye(S) : 0, kt = biayaKantor(S), bersih = laba - dana - b - kr - kp - kt; return { div, omzet, dana, bunga: b, karyawan: kr, kampanye: kp, kantor: kt, laba: bersih, dividen: S.bursa ? Math.max(0, bersih) * E.dividen[S.dividen].bagian : 0 };
+    const b = bunga(S), kr = biayaKaryawan(S), kp = S.kampanye && seninAktif(S) ? biayaKampanye(S) : 0, kt = biayaKantor(S), bp = bebanPT(S), bersih = laba - dana - b - kr - kp - kt - bp; return { div, omzet, dana, bunga: b, karyawan: kr, kampanye: kp, kantor: kt, beban: bp, laba: bersih, dividen: S.bursa ? Math.max(0, bersih) * E.dividen[S.dividen].bagian : 0 };
   }
   const rataLaba = S => Math.max(1, (S.labaLalu[0] + S.labaLalu[1]) / 2), sasaranJanji = (S, k = S.janji) => rataLaba(S) * E.janji[k].kali;
   // suara di rapat pemegang saham: publik terbagi menurut kepercayaannya
@@ -48,9 +49,11 @@ const K6 = (() => {
   const pinjam = S => bolehPinjam(S) && ((S.uang += langkahUtang(S)), (S.hutang += langkahUtang(S)), true), lunasi = S => { const n = Math.min(S.hutang, langkahUtang(S)); return n > 0 && bayar(S, n) && ((S.hutang -= n), true); };
   const hargaPT = (S, k) => E.perusahaan[k].harga * S.pt[k].kali * (S.pt[k].uji && S.pt[k].buruk ? 1 - E.akuisisi.potongan : 1), biayaUji = (S, k) => E.perusahaan[k].harga * E.akuisisi.uji;
   const ujiPT = (S, k) => !S.pt[k].uji && !S.pt[k].punya && bayar(S, biayaUji(S, k)) && (S.pt[k].uji = true);
-  function beliPT(S, k) { const p = S.pt[k], q = E.perusahaan[k]; if (p.punya || !bayar(S, hargaPT(S, k))) return null; p.punya = true; let kejutan = false; S.budaya += p.buruk ? E.akuisisi.budayaMasalah : E.akuisisi.budaya; if (p.buruk && !p.uji) { kejutan = true; S.uang -= q.harga * E.akuisisi.rugi; S.percaya = Math.max(0, S.percaya - 10); S.div[q.bantu].mutu = Math.max(5, S.div[q.bantu].mutu - 20); } if (q.skala) S.div[q.bantu].skala += q.skala * (kejutan ? .5 : 1); S.budaya = batas(S.budaya, 0, 100); return { kejutan }; }
+  function beliPT(S, k) { const p = S.pt[k], q = E.perusahaan[k]; if (p.punya || !bayar(S, hargaPT(S, k))) return null; p.punya = true; let kejutan = false; S.budaya += p.buruk ? E.akuisisi.budayaMasalah : E.akuisisi.budaya; if (p.buruk && !p.uji) { kejutan = p.sakit = true; S.percaya = Math.max(0, S.percaya + E.akuisisi.percaya); S.nilai *= 1 - E.akuisisi.nilai; S.div[q.bantu].mutu = Math.max(5, S.div[q.bantu].mutu + E.akuisisi.mutu); } else if (q.skala) S.div[q.bantu].skala += q.skala; S.budaya = batas(S.budaya, 0, 100); return { kejutan }; }
+  // perusahaan yang ternyata bermasalah merugi terus dan belum membantu divisi sampai diperbaiki
+  function perbaikiPT(S, k) { const p = S.pt[k], q = E.perusahaan[k]; if (!p.sakit || !bayar(S, biayaPerbaiki(k))) return false; p.sakit = false; if (q.skala) S.div[q.bantu].skala += q.skala; return true; }
   const hargaSenin = S => E.senin.harga + S.kuat * E.senin.hargaKuat, bolehSenin = S => S.misi === E.misi.length && !S.menang, ambilSenin = S => bolehSenin(S) && bayar(S, hargaSenin(S)) && (S.menang = true);
-  const ukuran = { bursa: S => S.bursa ? 1 : 0, sumber: S => DIV.filter(d => S.div[d].laba >= 2).length, punya: S => PT.filter(k => S.pt[k].punya).length, percaya: S => S.percaya, nilai: S => S.nilai, menang: S => S.menang ? 1 : 0 };
+  const ukuran = { bursa: S => S.bursa ? 1 : 0, sumber: S => DIV.filter(d => S.div[d].laba >= 2).length, punya: S => PT.filter(k => S.pt[k].punya && !S.pt[k].sakit).length, percaya: S => S.percaya, nilai: S => S.nilai, menang: S => S.menang ? 1 : 0 };
   const kemajuan = S => { const m = E.misi[S.misi - 1]; return [Math.min(m.target, (ukuran[m.ukur] || (S => S.stat[m.ukur]))(S)), m.target]; };
   function selesaikanMisi(S) { const a = []; while (S.misi < E.misi.length && kemajuan(S)[0] >= kemajuan(S)[1]) { const m = E.misi[S.misi - 1]; S.uang += m.hadiah; a.push(m); S.misi++; } return a; }
 
@@ -73,7 +76,7 @@ const K6 = (() => {
     tutupBuku() {
       const { S, rng } = this, p = perkiraan(S), kabar = [], baris = []; let laba = p.laba;
       for (const d of DIV) { const q = p.div[d], v = S.div[d], u = q.laba + q.omzet * (this.goyang[d] - 1) * .3; laba += u - q.laba; v.laba = u; baris.push({ d, laba: u, omzet: q.omzet * this.goyang[d], dana: q.dana, tumbuh: q.tumbuh / v.skala, mutu: v.mutu }); }
-      const dividen = S.bursa ? Math.max(0, laba) * E.dividen[S.dividen].bagian : 0; S.uang += laba - dividen; const L = { babak: 6, triwulan: S.triwulan, baris, dana: p.dana, bunga: p.bunga, karyawan: p.karyawan, kampanye: p.kampanye, kantor: p.kantor, laba, untung: laba, dividen, lain: this.lain, percayaAwal: this.percayaAwal, nilaiAwal: this.nilaiAwal, kabar, janji: null, beli: 0 };
+      const dividen = S.bursa ? Math.max(0, laba) * E.dividen[S.dividen].bagian : 0; S.uang += laba - dividen; const L = { babak: 6, triwulan: S.triwulan, baris, dana: p.dana, bunga: p.bunga, karyawan: p.karyawan, kampanye: p.kampanye, kantor: p.kantor, beban: p.beban, laba, untung: laba, dividen, lain: this.lain, percayaAwal: this.percayaAwal, nilaiAwal: this.nilaiAwal, kabar, janji: null, beli: 0 };
       for (const d of DIV) { const v = S.div[d]; v.skala += p.div[d].tumbuh; v.mutu = batas(v.mutu + (sasaranMutu(S, d) - v.mutu) * .35, 5, 100); }
       S.budaya = batas(S.budaya + E.karyawan[S.karyawan].budaya + (55 - S.budaya) * .06, 0, 100);
       if (S.bursa) { const j = E.janji[S.janji], tepat = laba >= this.janji; L.janji = { tepat, target: this.janji }; S.percaya += (tepat ? j.naik : j.turun) + E.dividen[S.dividen].percaya + (55 - S.percaya) * .09; S.percaya = batas(S.percaya, 0, 100); }
@@ -87,6 +90,6 @@ const K6 = (() => {
       S.terbit = false; S.stat.triwulan++; Object.assign(L, { percayaAkhir: S.percaya, nilaiAkhir: S.nilai, telat: S.uang < 0, goyah: S.goyah > 0 }); S.triwulan++; return L;
     }
   }
-  return { E, DIV, PT, mulai, Triwulan, terbuka, kepala, totalSkala, kecocokan, seninAktif, tren, biayaDana, sasaranMutu, pertumbuhan, biayaKaryawan, biayaKampanye, perkiraan, sasaranJanji, rataLaba, suara, belian, sasaranNilai, aturDana, angkat, rekrut, perdana, hasilTerbit, biayaTebus, blokSenin, biayaBlok, terbitkan, tebus, beliBlok, langkahUtang, bolehPinjam, pinjam, lunasi, hargaPT, biayaUji, ujiPT, beliPT, hargaSenin, bolehSenin, ambilSenin, kemajuan, selesaikanMisi };
+  return { E, DIV, PT, mulai, Triwulan, terbuka, kepala, totalSkala, kecocokan, seninAktif, tren, biayaDana, sasaranMutu, pertumbuhan, biayaKaryawan, biayaKampanye, perkiraan, sasaranJanji, rataLaba, suara, belian, sasaranNilai, aturDana, angkat, rekrut, perdana, hasilTerbit, biayaTebus, blokSenin, biayaBlok, terbitkan, tebus, beliBlok, langkahUtang, bolehPinjam, pinjam, lunasi, hargaPT, biayaUji, ujiPT, beliPT, biayaPerbaiki, perbaikiPT, hargaSenin, bolehSenin, ambilSenin, kemajuan, selesaikanMisi };
 })();
 if (typeof module !== 'undefined') module.exports = K6;

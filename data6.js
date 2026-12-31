@@ -40,7 +40,7 @@ const DATA6 = {
     teh:   { nama: 'Teh Angsa', ikon: 'teh', harga: 52, bantu: 'kemasan', skala: 38, info: 'Merek teh botol yang sudah lama dikenal.' },
     utara: { nama: 'Kopi Utara', ikon: 'latte', harga: 95, bantu: 'luar', skala: 62, info: 'Jaringan coffee shop di lima negara.' },
   },
-  akuisisi: { masalah: .5, uji: .05, potongan: .35, budaya: -9, budayaMasalah: -14, rugi: .6 },
+  akuisisi: { masalah: .5, uji: .05, potongan: .35, budaya: -9, budayaMasalah: -16, percaya: -20, nilai: .2, mutu: -30, rugi: .3, perbaiki: 1.8 }, // rugi: kerugian per triwulan, perbaiki: biaya perbaikan; keduanya kelipatan harga dasar
 
   // Senin Group membeli saham kita sedikit demi sedikit dan bersaing dengan gerai serta kopi kemasan.
   senin: { kuat: 45, tumbuh: 3.5, lemah: 6, kampanye: .03, tekan: .0036, beli: 1.3, percaya: .05, dorong: .075, maksBeli: 6, harga: 800, hargaKuat: 14 },
@@ -50,7 +50,7 @@ const DATA6 = {
     { nama: 'Triwulan pertama', tugas: 'Selesaikan triwulan pertama sebagai direktur utama.', hadiah: 2, tab: 'divisi', ukur: 'triwulan', target: 1 },
     { nama: 'Masuk bursa', tugas: 'Jual saham perdana Kopi Bubu di bagian Keuangan.', hadiah: 0, tab: 'keuangan', ukur: 'bursa', target: 1 },
     { nama: 'Tiga sumber laba', tugas: 'Dapatkan laba Rp2 miliar per triwulan dari tiga divisi.', hadiah: 4, tab: 'divisi', ukur: 'sumber', target: 3 },
-    { nama: 'Keluarga besar', tugas: 'Ambil alih dua perusahaan.', hadiah: 6, tab: 'akuisisi', ukur: 'punya', target: 2 },
+    { nama: 'Keluarga besar', tugas: 'Ambil alih dua perusahaan dan pastikan keduanya sehat.', hadiah: 6, tab: 'akuisisi', ukur: 'punya', target: 2 },
     { nama: 'Dipercaya investor', tugas: 'Capai kepercayaan pemegang saham 75.', hadiah: 10, tab: 'keuangan', ukur: 'percaya', target: 75 },
     { nama: 'Raksasa kopi', tugas: 'Capai nilai perusahaan Rp2,5 triliun.', hadiah: 25, tab: 'divisi', ukur: 'nilai', target: 2500, rupiah: true },
     { nama: 'Akhir persaingan', tugas: 'Ambil alih Senin Group di bagian Pesaing.', hadiah: 0, tab: 'pesaing', ukur: 'menang', target: 1 },
