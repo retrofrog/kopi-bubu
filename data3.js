@@ -90,7 +90,7 @@ const DATA3 = {
     { nama: 'Acara perdana', tugas: 'Adakan acara yang berbeda sebanyak dua macam.', hadiah: 400000, tab: 'acara', ukur: 'acara', target: 2 },
     { nama: 'Rebut pelanggan', tugas: 'Capai pamor 65 pada dua jenis pelanggan.', hadiah: 600000, tab: 'pelanggan', ukur: 'pamor', target: 2 },
     { nama: 'Ruang penuh', tugas: 'Layani 65 rombongan dalam satu hari.', hadiah: 800000, tab: 'usaha', ukur: 'layani', target: 65 },
-    { nama: 'Kebanggaan kota', tugas: 'Capai rating 4,4.', hadiah: 1000000, tab: 'pelanggan', ukur: 'rating', target: 4.4 },
+    { nama: 'Kebanggaan kota', tugas: 'Capai rating 4,3.', hadiah: 1000000, tab: 'pelanggan', ukur: 'rating', target: 4.3 },
     { nama: 'Cabang baru', tugas: 'Kumpulkan Rp60.000.000 untuk membuka cabang.', hadiah: 0, tab: 'usaha', ukur: 'uang', target: 60000000, rupiah: true },
   ],
 
