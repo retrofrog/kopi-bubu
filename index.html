@@ -165,7 +165,7 @@ h1{font-size:46px;line-height:1;font-weight:900;color:var(--merah)}h2{font-size:
 @media (min-width:1700px) and (min-height:900px){#panel{width:560px}.jendela{width:min(540px,100%)}}
 /* isi panel mengikuti lebar panel, bukan lebar layar */
 .daftar,.jendela .gulir{container-type:inline-size}.jendela{min-width:0}.bawahan .tbl{min-width:0;overflow-wrap:anywhere}
-@container (max-width:345px){.duaT{gap:6px}.duaT .tbl{padding:7px 5px 4px;font-size:14px}.baris .angka{white-space:normal;text-align:right}.untung{padding:9px 10px 7px;gap:8px}.untung img{height:32px}.untung b{font-size:20px;white-space:normal}.cocok>div{gap:5px;padding:5px 6px 4px 4px;font-size:13px}.cocok img{height:26px}.biji{gap:5px}.biji button{padding:7px 6px 5px;font-size:14px;overflow-wrap:anywhere}.biji small{font-size:12px}.toko button{padding:8px 6px 6px}.toko{gap:6px}.barisTim{gap:5px;flex-wrap:wrap}.barisTim button{width:70px;font-size:13px}.barisTim .geser button{width:42px}.kartu{gap:7px;padding:8px 8px 6px 6px}.kartu>img,.kartu .foto{width:44px;height:44px}.slot{gap:5px}.slot button{padding:7px 3px 6px;font-size:14px}.slot img,.slot .kosong{width:46px;height:46px}.ahli.empat{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (max-width:345px){.toko b{font-size:14px;overflow-wrap:anywhere}.toko small{font-size:12px;overflow-wrap:anywhere}.toko img{max-width:100%}.duaT{gap:6px}.duaT .tbl{padding:7px 5px 4px;font-size:14px}.baris .angka{white-space:normal;text-align:right}.untung{padding:9px 10px 7px;gap:8px}.untung img{height:32px}.untung b{font-size:20px;white-space:normal}.cocok>div{gap:5px;padding:5px 6px 4px 4px;font-size:13px}.cocok img{height:26px}.biji{gap:5px}.biji button{padding:7px 6px 5px;font-size:14px;overflow-wrap:anywhere}.biji small{font-size:12px}.toko button{padding:8px 6px 6px}.toko{gap:6px}.barisTim{gap:5px;flex-wrap:wrap}.barisTim button{width:70px;font-size:13px}.barisTim .geser button{width:42px}.kartu{gap:7px;padding:8px 8px 6px 6px}.kartu>img,.kartu .foto{width:44px;height:44px}.slot{gap:5px}.slot button{padding:7px 3px 6px;font-size:14px}.slot img,.slot .kosong{width:46px;height:46px}.ahli.empat{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:360px){.jendela .bawahan{padding:10px 14px 16px;gap:8px}.jendela .gulir{padding:16px 16px 6px}.bawahan .tbl{padding:9px 8px 6px;font-size:16px}}
 /* ponsel kecil yang dipegang mendatar */
 @media (max-width:740px) and (max-height:480px){#main.kelola #panel{width:60vw}.pil{height:36px;font-size:14px;padding:3px 8px 0 6px;gap:4px}#uang{font-size:15px}.pil img{height:20px}#hud{gap:5px}.menu{gap:2px}.menu button{font-size:12px}.lengket{padding:4px 8px 0}.kaki{padding:5px 10px 8px}
@@ -173,6 +173,9 @@ h1{font-size:46px;line-height:1;font-weight:900;color:var(--merah)}h2{font-size:
 @media (max-width:600px) and (max-height:480px){.kira .ubin small{line-height:1}.kira{gap:5px}#pantau #angka small,#pantau #stok small{font-size:12px}}
 @media (max-width:960px){.menu button{font-size:12.5px;letter-spacing:-.3px}}@media (max-width:740px) and (max-height:480px),(max-width:375px){.menu button{font-size:12px;letter-spacing:-.4px}}@media (max-width:740px) and (max-height:480px){#btnJeda{height:42px;width:44px;padding:0}}
 @media (max-width:350px),(min-width:741px) and (max-width:800px){.menu.lima{gap:1px}.menu.lima button{border-width:3px 2px 0;font-size:12px;letter-spacing:-.6px}}
+/* denah coffee shop di layar kecil */
+@media (max-width:760px) and (orientation:portrait){#main.kelola.menata.denah #adegan{flex-basis:clamp(40dvh,calc(58px + 43px*var(--baris)),48dvh)}}
+@media (max-width:740px) and (max-height:480px){#main.kelola.denah #panel{width:50vw}}
 </style>
 </head>
 <body>

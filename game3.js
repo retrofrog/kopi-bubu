@@ -3,11 +3,13 @@ const E3 = K3.E, CW = 92; // lebar satu petak
 let lihatSeg = null, pilihBarang = null, pilihTempat = null, pilihPos = null; // pelanggan yang dilihat kecocokannya, barang yang akan ditaruh, barang di denah, tempat di jadwal
 
 // ---------- letak ruangan ----------
+let padat = false; // saat menata di layar kecil, dinding dipotong supaya petaknya mudah ditekan
 function ukurKafe() {
   const b = cv.getBoundingClientRect(); R = Math.min(2, devicePixelRatio || 1); if (!b.width || !b.height) return; tata = 'kafe';
-  Z = Math.min(b.width / 770, b.height / (164 + 72 + K3.baris(S) * 58 + 74)); W = b.width / Z; H = b.height / Z; const w = Math.round(b.width * R), h = Math.round(b.height * R); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+  Z = Math.min(b.width / 770, b.height / (164 + 72 + K3.baris(S) * 58 + 74)); const n = K3.baris(S), petakPx = Math.min(CW * Z, Math.min(138, (b.height / Z - 258) / n) * Z); padat = layar === 'kelola' && tab === 'denah' && petakPx < 46; if (padat) Z = b.width / (8 * CW + 10);
+  W = b.width / Z; H = b.height / Z; const w = Math.round(b.width * R), h = Math.round(b.height * R); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
 }
-function letak() { const n = K3.baris(S), sisa = H - 164 - 72 - 22, rs = Math.max(58, Math.min(138, sisa / n)), atas = Math.max(0, H - 164 - 72 - 22 - rs * n), y = 164 + atas; return { x: (W - 8 * CW) / 2, y, rs, lantai: y + 72 }; } // y: garis dinding dan lantai
+function letak() { const n = K3.baris(S); if (padat) { const rs = Math.min(58 / Z, (H - 50 / Z - 8) / n), lantai = H - 8 - rs * n; return { x: (W - 8 * CW) / 2, y: lantai - 72, rs, lantai }; } const sisa = H - 164 - 72 - 22, rs = Math.max(58, Math.min(138, sisa / n)), atas = Math.max(0, H - 164 - 72 - 22 - rs * n), y = 164 + atas; return { x: (W - 8 * CW) / 2, y, rs, lantai: y + 72 }; } // y: garis dinding dan lantai
 const titik = (k, b, l = 1) => { const q = letak(); return { x: q.x + (k + l / 2) * CW, y: q.lantai + (b + 1) * q.rs - 9 }; };
 const titikBarang = o => titik(o.k, o.b, E3.perabot[o.jenis].lebar);
 const KX = { dapur: [-3.15, -2.0], bar: [-.55, .6], kasir: [2.35, 3.35] }; // letak staf di balik meja pelayanan
@@ -17,7 +19,7 @@ const titikAntre = i => { const q = letak(); return { x: q.x + 4.55 * CW + i * 5
 // ---------- gambar ruangan ----------
 let simpanLantai = { kunci: '' };
 function lantai() {
-  const q = letak(), kunci = [cv.width, cv.height, q.rs, K3.baris(S), S.cuaca].join(); if (simpanLantai.kunci === kunci) return simpanLantai.c;
+  const q = letak(), kunci = [cv.width, cv.height, q.rs, q.y, K3.baris(S), S.cuaca].join(); if (simpanLantai.kunci === kunci) return simpanLantai.c;
   const e = document.createElement('canvas'); e.width = cv.width; e.height = cv.height; const c = e.getContext('2d'); c.scale(Z * R, Z * R);
   c.fillStyle = '#fbe6c8'; c.fillRect(0, 0, W, q.y); c.fillStyle = '#efcf9f'; c.fillRect(0, q.y - 50, W, 50); c.fillStyle = '#e5c096'; c.fillRect(0, q.y, W, H); c.strokeStyle = '#dab588'; c.lineWidth = 2;
   for (let y = q.y + 22, i = 0; y < H; y += 24, i++) { c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); for (let x = (i % 2) * 74 - 40; x < W; x += 148) { c.beginPath(); c.moveTo(x, y); c.lineTo(x, y + 24); c.stroke(); } }
@@ -95,7 +97,7 @@ const BAGIAN3 = {
 };
 function layarKelola3() {
   if (!BAGIAN3[tab] || !K3.terbuka(S, tab)) tab = 'denah'; if (tab !== 'denah') batalPilih(); const lama = panel.querySelector('.daftar'), sama = lama && lama.dataset.tab === tab, py = panel.scrollTop, a = panel.contains(document.activeElement) && document.activeElement.dataset, kunci = a?.aksi && `[data-aksi="${a.aksi}"]${a.k ? `[data-k="${a.k}"]` : ''}${a.n ? `[data-n="${a.n}"]` : ''}`;
-  tutupLembar(); mode('kelola'); $('#main').classList.toggle('menata', tab === 'denah'); const p = K3.perkiraan(S), [kata, ke] = saran3(p), m = E3.misi[S.misi - 1], [n, t] = K3.kemajuan(S), f = v => m.ukur === 'rating' ? des(Math.floor(v * 10 + 1e-6) / 10) : v, sewa = K3.tagihan(S), sisa = K3.sisaHari(S), l = p.layan / Math.max(1, p.total), kis = v => `${Math.round(v * (1 - E3.acak))}-${Math.round(v * (1 + E3.acak))}`;
+  tutupLembar(); mode('kelola'); $('#main').classList.toggle('menata', tab === 'denah'); $('#main').classList.toggle('denah', tab === 'denah'); $('#main').style.setProperty('--baris', K3.baris(S)); const p = K3.perkiraan(S), [kata, ke] = saran3(p), m = E3.misi[S.misi - 1], [n, t] = K3.kemajuan(S), f = v => m.ukur === 'rating' ? des(Math.floor(v * 10 + 1e-6) / 10) : v, sewa = K3.tagihan(S), sisa = K3.sisaHari(S), l = p.layan / Math.max(1, p.total), kis = v => `${Math.round(v * (1 - E3.acak))}-${Math.round(v * (1 + E3.acak))}`;
   panel.innerHTML = `<div class="kepala"><div class="hari">${ikon(S.cuaca)}<h2>${D.namaHari[(S.hari - 1) % 7]}<small>Babak 3, hari ke-${S.hari}, cuaca ${D.cuaca[S.cuaca].nama.toLowerCase()}</small></h2></div><button class="misi" data-aksi="tab" data-k="${m.tab}"><div><b>Misi ${S.misi}: ${m.nama}</b>${m.tugas}<div class="maju"><i style="width:${Math.max(0, Math.min(1, n / t)) * 100}%"></i></div></div><span class="angka">${m.rupiah ? Math.floor(Math.max(0, n / t) * 100) + '%' : `${f(n)}/${f(t)}`}</span></button>
     <div class="kabar"><span>${ikon(S.besok)}Besok mungkin ${D.cuaca[S.besok].nama.toLowerCase()}</span><span class="${S.uang < sewa && sisa < 3 ? 'awas' : ''}">${ikon('cicilan')}Sewa ${rb(sewa)}, ${sisa ? `${sisa} hari lagi` : 'malam ini'}</span>${K3.terbuka(S, 'lawan') ? `<span>${wajah('senin')}Mengincar ${E3.segmen[S.senin.segmen].nama.toLowerCase()}</span>` : ''}</div>
     ${tutorAktif() ? '' : `<${ke ? `button data-aksi="tab" data-k="${ke}"` : 'div'} class="saran">${wajah('dudu')}<span>${kata}</span></${ke ? 'button' : 'div'}>`}</div>
