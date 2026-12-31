@@ -33,6 +33,7 @@ Di Babak 6, satu giliran adalah satu triwulan. Pemain memimpin empat divisi dari
 - `alat/simulasi.js`: menamatkan game berkali-kali untuk mengecek keseimbangan. Jalankan `node alat/simulasi.js` setelah mengubah `data.js`.
 - `alat/uji_bahasa.js`: memeriksa kata tidak baku. Jalankan `node alat/uji_bahasa.js` setelah mengubah teks.
 - `alat/uji_main.js`, `alat/uji_main2.js`, `alat/uji_main3.js`, `alat/uji_main4.js`, `alat/uji_main5.js`, dan `alat/uji_main6.js`: memainkan setiap babak lewat tombol di layar. Cara menjalankannya tertulis di dalam berkas.
+- `alat/versi.js`: menandai versi semua berkas supaya ponsel selalu memuat yang terbaru. Jalankan `node alat/versi.js` setiap kali sebelum mengunggah.
 - `alat/uji_layar.js`: membuka semua layar keenam babak pada 13 ukuran, dari ponsel kecil sampai PC lebar, lalu mencari isi yang terpotong atau sulit ditekan.
 
 ## Membuat gambar

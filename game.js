@@ -3,7 +3,7 @@ const $ = s => document.querySelector(s), rp = n => (n < 0 ? '-' : '') + 'Rp' + 
 let S = null, hari = null, L = null, layar = 'judul', waktu = 0, senang = 0, uangTampil = 0, tertunda = null, tab = 'lokasi', laju = 1;
 let keMenu = false; // setelah memilih menu, panel bergulir ke isinya
 let tokoh = [], teks = [], bisu = false;
-const ikon = (n, x = '') => `<img src="assets/${n}.webp" alt=""${x}>`;
+const ikon = (n, x = '') => `<img src="${berkas(n)}" alt=""${x}>`;
 
 const baca = () => { try { return perbaruiSimpanan(JSON.parse(localStorage.getItem(SIMPAN))); } catch { return null; } };
 const simpan = () => { try { localStorage.setItem(SIMPAN, JSON.stringify(S)); } catch {} };
@@ -59,6 +59,7 @@ function saran(p) {
   if (S.misi > 2 && masuk(S).length && p.sanggup > p.pembeli * 1.7) return ['Pembeli hari ini sedikit. Kamu dapat menghemat gaji dengan meliburkan karyawan.', 'tim'];
   if (bahanBuka().some(b => S.stok[b] < butuhBahan(p, b) * .8)) return ['Stok bahan belum cukup untuk hari ini.', 'stok'];
   if (S.pasar.kopi < .85 && S.stok.kopi < butuhBahan(p, 'kopi') * 1.5) return ['Harga kopi sedang murah. Ini saat yang baik untuk menambah persediaan.', 'stok'];
+  if (S.misi === 8) return [`Kita sudah menjual ${S.total.gelas} dari ${D.misi[7].target} gelas. Lokasi yang ramai membuat misi ini lebih cepat selesai.`, 'lokasi'];
   return ['Persiapan kita sudah cukup. Gerobak siap dibuka.', null];
 }
 function peluangRata(m) { const s = D.lokasi[S.lokasi].siapa, j = Object.values(s).reduce((a, b) => a + b); return Object.keys(s).reduce((n, t) => n + s[t] / j * peluangBeli(S, t, m), 0); }
@@ -141,7 +142,7 @@ function layarBangkrut() {
 function layarKejadian() {
   const e = S.babak > 1 ? hari.kejadian() : D.kejadian[hari.tawaran];
   tampil('kejadian', `<div class="gulir tengah">${ikon(e.ikon || 'e-' + hari.tawaran)}<h2>${e.judul}</h2><p>${e.cerita}</p>${e.pilih.map((q, i) => hari.bolehPilih(i) ? '' : `<p class="minus">${q.butuh ? 'Stokmu' : 'Uangmu'} tidak cukup untuk memilih ${q.teks}.</p>`).join('')}</div>
-    <div class="bawahan">${e.pilih.map((q, i) => i ? `<button class="tbl" data-aksi="pilih" data-n="${i}">${q.teks}</button>` : tombol('pilih', q.teks, `data-n="0" ${hari.bolehPilih(0) ? '' : 'disabled'}`)).reverse().join('')}</div>`);
+    <div class="bawahan">${e.pilih.map((q, i) => i ? `<button class="tbl" data-aksi="pilih" data-n="${i}" ${hari.bolehPilih(i) ? '' : 'disabled'}>${q.teks}</button>` : tombol('pilih', q.teks, `data-n="0" ${hari.bolehPilih(0) ? '' : 'disabled'}`)).reverse().join('')}</div>`);
 }
 function layarTamat() {
   const t = S.riwayat.reduce((a, b) => b.untung > a.untung ? b : a);
@@ -255,7 +256,7 @@ function gambar() {
   if (S && adaLawan(S)) gambarLawan();
   gambarGerobak(waktu, q, senang > 0, kru);
   for (const o of tokoh.filter(o => !o.lewat).sort((a, b) => a.y - b.y)) { gambarPembeli(o, waktu); if (o.bawa) benda(g, o.bawa, o.x + 24, o.y - 26, .6); }
-  for (const o of tokoh) if (o.antre) { const p = o.antre; balonPesan(o.x, o.y - 100, p.pesan, p.sabar / p.maks, p.dibuat ? 1 - p.dibuat.sisa / p.dibuat.lama : null); }
+  for (const o of tokoh) if (o.antre) { const p = o.antre, k = tata === 'sempit' && H < 560 && hari?.antre.indexOf(p) > 1 ? .68 : 1; g.save(); g.translate(o.x, o.y - 100); g.scale(k, k); balonPesan(0, 0, p.pesan, p.sabar / p.maks, p.dibuat ? 1 - p.dibuat.sisa / p.dibuat.lama : null); g.restore(); }
   for (const o of tokoh) if (o.kata) balonKata(o.x, o.y - (o.lewat ? 84 : 100), o.kata);
   if (q.cuaca === 'hujan') gambarHujan(waktu);
   if (jam > .6) { g.fillStyle = `rgba(255,110,60,${(jam - .6) * .35})`; g.fillRect(0, 0, W, H); }
@@ -269,4 +270,6 @@ function gambarTeks() {
 }
 let lalu = 0;
 function putar(t) { requestAnimationFrame(putar); const dt = Math.min(.05, (t - lalu) / 1000 || 0); lalu = t; ukur($('#main').className === 'kelola'); maju(dt * laju); gambar(); hud(); perbaruiTutor(); }
-muatGambar.then(() => { layarJudul(); requestAnimationFrame(putar); });
+const siapMulai = Promise.all([Promise.race([cekVersi(), new Promise(ok => setTimeout(ok, 2500, false))]), muatGambar]).then(([pindah]) => { if (pindah) return; layarJudul(); requestAnimationFrame(putar); });
+// Tab yang dibuka kembali setelah lama juga diperiksa, tetapi hanya di layar judul supaya permainan tidak terputus.
+document.addEventListener('visibilitychange', () => { if (!document.hidden && layar === 'judul') cekVersi(); });

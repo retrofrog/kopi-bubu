@@ -153,7 +153,7 @@ const K3 = (() => {
     kurir() { const { S } = this, n = this.biayaKurir(); if (!n || S.uang < n) return false; for (const m of S.menu) if (this.stok[m] < 4) this.stok[m] += 8; S.uang -= n; this.catat.kurir += Math.round(n / 3); return true; }
     kejadian() { return E.kejadian[this.tawaran]; }
     mulaiKejadian() { const { S } = this, k = acakBobot(this.rng, petakan(E.kejadian, (k, e) => k === S.kejadianLalu || k === 'anak' && !S.denah.some(o => o.jenis === 'main') || k === 'pipa' && !this.tim.dapur.length ? 0 : 1)); this.tawaran = S.kejadianLalu = k; this.lapor('tawaran', { id: k }); }
-    bolehPilih(i) { return this.S.uang + (E.kejadian[this.tawaran].pilih[i].uang || 0) >= 0; }
+    bolehPilih(i) { const u = E.kejadian[this.tawaran].pilih[i].uang || 0; return u >= 0 || this.S.uang + u >= 0; }
     pilih(i) { if (!this.tawaran || !this.bolehPilih(i)) return null; const { S } = this, q = E.kejadian[this.tawaran].pilih[i]; this.tawaran = null; S.uang += q.uang || 0; this.catat.lain += q.uang || 0; for (const g in q.pamor || {}) S.pamor[g] = batas(S.pamor[g] + q.pamor[g], 5, 100); if (q.rating) S.rating = batas(S.rating + q.rating, 1, 5); if (q.berhenti) this.henti[q.berhenti[0]] = q.berhenti[1]; if (q.ramai) this.ramai *= q.ramai; if (q.lamaDuduk) this.lamaDuduk = q.lamaDuduk; return q.hasil; }
     tutupBuku() {
       const { S, catat: c } = this, upah = {}; let sisa = 0, totalUpah = 0; for (const m in this.stok) sisa += this.stok[m] * modal(S, m); const kembali = Math.round(sisa * E.sisa / 100) * 100, buang = Math.round(sisa - kembali); S.uang += kembali;

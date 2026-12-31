@@ -4,7 +4,7 @@
 (async (UKURAN = window.UKURAN_UJI || [[320, 568], [360, 640], [375, 667], [390, 844], [430, 932], [568, 320], [667, 375], [844, 390], [768, 1024], [1024, 768], [1366, 768], [1920, 1080], [2560, 1440]]) => {
   const KUNCI = ['kopi-bubu', 'kopi-bubu-minggu', 'kopi-bubu-bisu'], lama = KUNCI.map(k => localStorage.getItem(k)), f = document.createElement('iframe'), masalah = new Map(); let n = 0;
   f.style.cssText = 'position:fixed;left:0;top:0;border:0;z-index:99;background:#fff'; f.src = location.pathname + '?uji'; document.body.append(f); await new Promise(ok => { f.onload = ok; });
-  const w = f.contentWindow, J = s => w.eval(s); await J('muatGambar'); await w.document.fonts.ready; J('window.requestAnimationFrame = () => 0; bisu = true');
+  const w = f.contentWindow, J = s => w.eval(s); await J('siapMulai'); await w.document.fonts.ready; J('window.requestAnimationFrame = () => 0; bisu = true');
   const segar = () => J("ukur($('#main').className === 'kelola'); try { gambar(); hud(); perbaruiTutor(); } catch (e) { window.galat = e.message }");
   const periksa = nama => {
     n++; segar(); const d = w.document, W0 = w.innerWidth, H0 = w.innerHeight, catat = (s, e) => { const k = `${nama} | ${s} | ${e ? (e.id || e.dataset?.aksi || e.className || e.tagName) + ' "' + (e.getAttribute?.('aria-label') || e.textContent || '').trim().slice(0, 28) + '"' : ''}`; masalah.set(k, [...(masalah.get(k) || []), `${W0}x${H0}`]); };

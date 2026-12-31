@@ -30,7 +30,7 @@ function perbaruiSimpanan(s) {
 }
 const terbuka = (S, tab) => S.misi >= D.buka[tab];
 // Kemajuan misi yang sedang berjalan: [sekarang, target]
-function kemajuan(S) { const m = D.misi[S.misi - 1]; return m ? [Math.min(m.target, m.ukur === 'uang' ? S.uang : m.ukur === 'rating' ? S.rating : S.stat[m.ukur]), m.target] : [1, 1]; }
+function kemajuan(S) { const m = D.misi[S.misi - 1]; return m ? [Math.min(m.target, m.ukur === 'uang' ? S.uang : m.ukur === 'rating' ? S.rating : m.ukur === 'gelas' ? S.total.gelas : S.stat[m.ukur]), m.target] : [1, 1]; }
 // Menyelesaikan misi yang targetnya tercapai. Misi terakhir selesai saat pemain membuka kios.
 function selesaikanMisi(S) { const beres = []; while (S.misi < D.misi.length && kemajuan(S)[0] >= kemajuan(S)[1]) { const m = D.misi[S.misi - 1]; S.uang += m.hadiah; beres.push(m); S.misi++; } return beres; }
 

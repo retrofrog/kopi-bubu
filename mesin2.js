@@ -85,10 +85,10 @@ const K2 = (() => {
   class Hari {
     constructor(S, rng = Math.random) {
       const p = perkiraan(S); Object.assign(this, { S, rng, lama: E.lamaHari, t: 0, id: 0, antre: [], tunggu: [], duduk: [], tugas: { bar: [], dapur: [] }, acara: [], selesai: false, tutupCepat: false, ramai: 1, lambat: 1, sibuk: { bar: 0, dapur: 0 }, tawaran: null, sifKini: 0 });
-      this.stok = siapkan(S, p); this.biaya = biayaBahan(S, this.stok); if (this.biaya > S.uang) { const f = Math.max(0, S.uang / this.biaya); for (const m in this.stok) this.stok[m] = Math.floor(this.stok[m] * f); this.biaya = biayaBahan(S, this.stok); }
-      S.uang -= this.biaya; this.promo = Math.min(S.uang, siasat(S).biaya); S.uang -= this.promo;
+      this.stok = siapkan(S, p); this.biaya = biayaBahan(S, this.stok); const batasBon = Math.max(0, S.uang + E.bon.maks); if (this.biaya > batasBon) { const f = batasBon / this.biaya; for (const m in this.stok) this.stok[m] = Math.floor(this.stok[m] * f); this.biaya = biayaBahan(S, this.stok); }
+      this.bon = Math.max(0, Math.round((this.biaya - Math.max(0, S.uang)) / 100) * 100); S.uang -= this.biaya; this.promo = Math.max(0, Math.min(S.uang, siasat(S).biaya)); S.uang -= this.promo;
       this.kerja = { kasir: null, bar: null, dapur: null }; this.jeda = .6;
-      this.catat = { jual: {}, omzet: 0, tip: 0, pembeli: 0, makanan: 0, mahal: 0, penuh: 0, pergi: 0, habis: 0, kursi: 0, lain: 0, kurir: 0, modal: 0, ratingAwal: S.rating, sibuk: { kasir: 0, bar: 0, dapur: 0 }, tumpuk: { kasir: 0, bar: 0, dapur: 0 } };
+      this.catat = { jual: {}, omzet: 0, tip: 0, pembeli: 0, makanan: 0, mahal: 0, penuh: 0, pergi: 0, habis: 0, kursi: 0, lain: 0, bon: this.bon, kurir: 0, modal: 0, ratingAwal: S.rating, sibuk: { kasir: 0, bar: 0, dapur: 0 }, tumpuk: { kasir: 0, bar: 0, dapur: 0 } };
       this.waktuKejadian = S.hari > 1 && rng() < E.peluangKejadian ? E.lamaHari * (.2 + rng() * .5) : Infinity;
     }
     get buka() { return this.t < E.lamaHari && !this.tutupCepat; }
@@ -156,7 +156,7 @@ const K2 = (() => {
       const k = acakBobot(this.rng, petakan(E.kejadian, (k, e) => k === S.kejadianLalu || e.syarat === 'orang' && (!calon.length || S.misi < 4) || e.cuaca && !e.cuaca.includes(S.cuaca) ? 0 : e.cuaca ? 2 : 1));
       this.tawaran = S.kejadianLalu = k; this.sasaran = calon[this.rng() * calon.length | 0]; this.lapor('tawaran', { id: k });
     }
-    bolehPilih(i) { return this.S.uang + (E.kejadian[this.tawaran].pilih[i].uang || 0) >= 0; }
+    bolehPilih(i) { const u = E.kejadian[this.tawaran].pilih[i].uang || 0; return u >= 0 || this.S.uang + u >= 0; } // pilihan tanpa biaya selalu boleh, juga saat uang minus karena bon
     pilih(i) {
       if (!this.tawaran || !this.bolehPilih(i)) return null; const { S, catat: c } = this, q = E.kejadian[this.tawaran].pilih[i], ok = this.rng() < (q.peluang ?? 1); this.tawaran = null;
       S.uang += q.uang || 0; c.lain += q.uang || 0; if (ok && q.rating) S.rating = batas(S.rating + q.rating, 1, 5); if (ok && q.ramai) this.ramai *= q.ramai;
@@ -168,7 +168,7 @@ const K2 = (() => {
       const { S, catat: c } = this, upah = {}; let sisa = 0, totalUpah = 0;
       for (const m in this.stok) sisa += this.stok[m] * modal(S, m); const kembali = Math.round(sisa * E.sisa / 100) * 100, buang = Math.round(sisa - kembali); S.uang += kembali;
       for (const s of SIF) for (const b of BAG) { const k = S.jadwal[s][b]; if (k) upah[k] = (upah[k] || 0) + gaji(S, k); } for (const k in upah) totalUpah += upah[k];
-      S.uang -= Math.min(S.uang, totalUpah);
+      const bunga = Math.round(this.bon * E.bon.bunga / 100) * 100; c.bungaBon = bunga; S.uang -= bunga; S.uang -= Math.max(0, Math.min(S.uang, totalUpah));
       const tempo = S.hari % 7 === 0, tagih = tagihan(S); let sewa = 0, telat = false;
       if (tempo) { S.minggu++; if (S.uang >= tagih) { S.uang -= sewa = tagih; S.tunggakan = 0; S.telat = 0; } else { telat = true; S.telat++; S.tunggakan = Math.round(tagih * (1 + E.dendaSewa) / 10000) * 10000; if (S.telat >= 2) S.bangkrut = true; } }
       const lengkap = SIF.every(s => BAG.every(b => S.jadwal[s][b])), jaga = tangkis(S), st = S.stat; st.hari++; if (lengkap) st.lengkap++; if (jaga && S.senin.siasat !== 'tenang') st.tangkis++; st.layani = Math.max(st.layani, c.pembeli);
@@ -176,7 +176,7 @@ const K2 = (() => {
       for (const k in S.orang) { const n = SIF.filter(s => BAG.some(b => S.jadwal[s][b] === k)).length, o = S.orang[k]; o.tenaga = k === 'bubu' ? 100 : batas(o.tenaga - n * E.tenaga.sif + (n ? n === 1 ? 12 : 0 : E.tenaga.istirahat), 0, 100); if (o.cuti > 0) o.cuti--; }
       for (const s of SIF) for (const b of BAG) if (S.jadwal[s][b] && !siap(S, S.jadwal[s][b])) S.jadwal[s][b] = null;
       S.total.pembeli += c.pembeli; S.total.omzet += c.omzet + c.tip; const promo = Math.round(this.promo);
-      const L = { babak: 2, hari: S.hari, nama: D1.namaHari[(S.hari - 1) % 7], ...c, upah: totalUpah, orang: Object.keys(upah), buang, promo, tempo, tagih, sewa, telat, jaga, senin: S.senin.siasat, untung: c.omzet + c.tip - c.modal - buang - totalUpah - promo + c.lain - c.kurir, ratingAkhir: S.rating, macet: BAG.map(b => [b, c.sibuk[b] / E.lamaHari, c.tumpuk[b]]) };
+      const L = { babak: 2, hari: S.hari, nama: D1.namaHari[(S.hari - 1) % 7], ...c, upah: totalUpah, orang: Object.keys(upah), buang, promo, tempo, tagih, sewa, telat, jaga, senin: S.senin.siasat, untung: c.omzet + c.tip - c.modal - buang - totalUpah - promo + c.lain - c.kurir - c.bungaBon, ratingAkhir: S.rating, macet: BAG.map(b => [b, c.sibuk[b] / E.lamaHari, c.tumpuk[b]]) };
       S.riwayat.push({ hari: S.hari, untung: L.untung, pembeli: c.pembeli }); return L;
     }
   }

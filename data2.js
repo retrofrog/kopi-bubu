@@ -12,6 +12,7 @@ const DATA2 = {
     kantor: { nama: 'Jalan Perkantoran', sewa: 1700000, kerja: 1.2, libur: .5, siapa: { kucing: 3, kancil: 1, kelinci: .4 }, info: 'Pembelinya bersedia membayar mahal, tetapi terburu-buru. Akhir pekan sepi.' },
     taman:  { nama: 'Jalan Taman', sewa: 1250000, kerja: .9, libur: 1.5, siapa: { kelinci: 1.4, kucing: 1.2, kancil: 1 }, info: 'Pembelinya beragam. Tempat ini paling ramai pada akhir pekan.' },
   },
+  bon: { maks: 400000, bunga: .05 }, // bahan yang boleh dibayar nanti saat uang tidak cukup
   naikSewa: .22, dendaSewa: .2,
 
   sif: { pagi: { nama: 'Pagi' }, sore: { nama: 'Sore' } },

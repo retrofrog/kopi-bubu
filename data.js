@@ -28,7 +28,7 @@ const DATA = {
   tebakCuaca: .75,        // ketepatan perkiraan cuaca besok
 
   // Cicilan gerobak dibayar setiap Minggu malam dan terus naik sampai lunas setelah 6 kali. Dua kali berturut-turut gagal membayar berarti gerobak ditarik.
-  cicilan: { awal: 190000, naik: 185000, denda: .2, kali: 6 },
+  cicilan: { awal: 190000, naik: 165000, denda: .2, kali: 6 },
 
   // Gerobak aus setiap hari. Kondisi buruk memperlambat kerja dan dapat membuat gerobak rusak.
   rawat: { harian: 5, perGelas: .07, hujan: 4, jelek: 50, parah: 25, lambatJelek: 1.2, lambatParah: 1.5, biaya: 700 },
@@ -102,6 +102,8 @@ const DATA = {
     { nama: 'Pesaing datang', tugas: 'Jual lebih banyak daripada Kopi Senin di tempat yang sama, dua kali.', hadiah: 50000, tab: 'harga', ukur: 'unggul', target: 2 },
     { nama: 'Disukai pembeli', tugas: 'Capai rating 4,2.', hadiah: 60000, tab: 'tim', ukur: 'rating', target: 4.2 },
     { nama: 'Hari yang ramai', tugas: 'Raih untung bersih Rp220.000 dalam satu hari.', hadiah: 80000, tab: 'lokasi', ukur: 'untung', target: 220000, rupiah: true },
+    { nama: 'Ratusan gelas', tugas: 'Jual 900 gelas kopi sejak hari pertama.', hadiah: 100000, tab: 'stok', ukur: 'gelas', target: 900 },
+    { nama: 'Dapat dipercaya', tugas: 'Bayar cicilan gerobak sebanyak tiga kali.', hadiah: 120000, tab: 'harga', ukur: 'cicilan', target: 3 },
     { nama: 'Kios pertama', tugas: 'Kumpulkan Rp2.500.000 untuk membuka kios.', hadiah: 0, tab: 'harga', ukur: 'uang', target: 2500000, rupiah: true },
   ],
 

@@ -3,7 +3,7 @@ const cv = document.getElementById('cv'), g = cv.getContext('2d'), TAU = Math.PI
 const U = 46;                                   // piksel logis per satuan Blender, sama untuk semua benda
 const ORANG = ['mimi', 'bimo', 'tupai', 'rubah0', 'rubah1', 'domba0', 'domba1', 'bubu', 'dudu', 'gembul', 'melati', 'berang', 'lala', 'oyen', 'koko', 'kancil0', 'kancil1', 'kelinci0', 'kelinci1', 'kucing0', 'kucing1'];
 const FW = 312, FH = 344, KOLOM = 8, LEBAR = 312 / 120 * U, TINGGI = 344 / 120 * U; // ukuran satu frame karakter
-const GBR = {}, berkas = n => `assets/${n}.webp`;
+const GBR = {}, berkas = n => `assets/${n}.webp${typeof VERSI === 'string' && VERSI ? '?v=' + VERSI : ''}`;
 const muatGambar = Promise.all([...ORANG, ...Object.keys(ASET), 'w-kelinci0', 'w-kucing0', 'w-rubah0', 'w-domba0', 'w-senin'].map(n => new Promise(ok => { const i = GBR[n] = new Image(); i.onload = i.onerror = ok; i.src = berkas(n); })));
 
 const kotak = (c, x, y, w, h, r, isi, garis, tebal = 3) => { c.beginPath(); c.roundRect(x, y, w, h, r); if (isi) { c.fillStyle = isi; c.fill(); } if (garis) { c.strokeStyle = garis; c.lineWidth = tebal; c.stroke(); } };
