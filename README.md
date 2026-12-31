@@ -1,5 +1,7 @@
 # Kopi Bubu
 
+Mainkan di ponsel atau PC: https://retrofrog.github.io/kopi-bubu/
+
 Game tycoon tentang Bubu si panda yang merintis usaha kopi. Permainan ini berisi Babak 1 (gerobak pinggir jalan), Babak 2 (kios), Babak 3 (coffee shop), Babak 4 (jaringan cabang), dan Babak 5 (jaringan nasional).
 
 Buka `index.html` di browser untuk bermain. Game ini tidak perlu dipasang.
@@ -38,6 +40,8 @@ Semua gambar berasal dari `alat/blender/aset.py` supaya bahan, cahaya, garis tep
 2. Kemas hasilnya: `uv run --no-project --with pillow python alat/kemas_gambar.py FOLDER_HASIL`. Langkah ini memerlukan hasil render semua gambar.
 
 ## Bermain di ponsel
+
+Cara termudah adalah membuka tautan di atas. Untuk mencoba perubahan yang belum diunggah, ikuti langkah berikut.
 
 1. Hubungkan ponsel dan PC ke Wi-Fi yang sama.
 2. Jalankan `node alat/server.js ponsel` di folder ini.
