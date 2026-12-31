@@ -8,8 +8,8 @@ const DATA2 = {
 
   // sewa dibayar setiap Minggu malam dan naik setiap minggu
   lokasi: {
-    kampus: { nama: 'Jalan Kampus', sewa: 1000000, kerja: 1.1, libur: .75, siapa: { kelinci: 3, kancil: 1, kucing: .6 }, info: 'Ramai mahasiswa. Mereka suka minuman manis dan betah duduk, tetapi peka terhadap harga.' },
-    kantor: { nama: 'Jalan Perkantoran', sewa: 1700000, kerja: 1.2, libur: .5, siapa: { kucing: 3, kancil: 1, kelinci: .4 }, info: 'Pembelinya bersedia membayar mahal, tetapi terburu-buru. Akhir pekan sepi.' },
+    kampus: { nama: 'Jalan Kampus', sewa: 900000, kerja: 1.1, libur: .75, siapa: { kelinci: 3, kancil: 1, kucing: .6 }, info: 'Ramai mahasiswa. Mereka suka minuman manis dan betah duduk, tetapi peka terhadap harga.' },
+    kantor: { nama: 'Jalan Perkantoran', sewa: 1600000, kerja: 1.2, libur: .5, siapa: { kucing: 3, kancil: 1, kelinci: .4 }, info: 'Pembelinya bersedia membayar mahal, tetapi terburu-buru. Akhir pekan sepi.' },
     taman:  { nama: 'Jalan Taman', sewa: 1250000, kerja: .9, libur: 1.5, siapa: { kelinci: 1.4, kucing: 1.2, kancil: 1 }, info: 'Pembelinya beragam. Tempat ini paling ramai pada akhir pekan.' },
   },
   bon: { maks: 400000, bunga: .05 }, // bahan yang boleh dibayar nanti saat uang tidak cukup
@@ -92,6 +92,7 @@ const DATA2 = {
     { nama: 'Balasan Si Senin', tugas: 'Tangkis siasat Kopi Senin dengan siasat yang tepat, tiga kali.', hadiah: 200000, tab: 'siasat', ukur: 'tangkis', target: 3 },
     { nama: 'Tempat yang nyaman', tugas: 'Capai kenyamanan 60.', hadiah: 200000, tab: 'kios', ukur: 'nyaman', target: 60 },
     { nama: 'Nama yang dikenal', tugas: 'Capai rating 4,3.', hadiah: 300000, tab: 'bahan', ukur: 'rating', target: 4.3 },
+    { nama: 'Ramai setiap hari', tugas: 'Layani 1.600 pembeli sejak kios dibuka.', hadiah: 400000, tab: 'siasat', ukur: 'pembeli', target: 1600 },
     { nama: 'Coffee shop pertama', tugas: 'Kumpulkan Rp12.000.000 untuk membuka coffee shop.', hadiah: 0, tab: 'menu', ukur: 'uang', target: 12000000, rupiah: true },
   ],
 

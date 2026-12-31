@@ -14,7 +14,7 @@ function atur(S, g) {
   if (g.dana !== undefined) for (const d of DIV) S.div[d].dana = g.dana; else { for (const d of DIV) S.div[d].dana = 0; const nilai = d => { const v = S.div[d], a = v.dana; v.dana = 1; const x = K.pertumbuhan(S, d) * K.perkiraan(S).div[d].margin / K.biayaDana(S, d, 1); v.dana = a; return x; }, urut = DIV.map(d => [d, nilai(d)]).filter(x => x[1] > .1).sort((a, b) => b[1] - a[1]); const batasLaba = S.bursa ? K.sasaranJanji(S, 'hati') * 1.12 : 1; for (let n = 1; n <= 3; n++) for (const [d] of urut) { S.div[d].dana = n; if (K.perkiraan(S).laba < batasLaba || K.perkiraan(S).dana > S.uang + 4) S.div[d].dana = n - 1; } }
   while (S.uang + Math.min(0, K.perkiraan(S).laba) < 2 && K.pinjam(S)); // pinjam sebelum uang habis
   const p = K.perkiraan(S); S.janji = g.janji || (p.laba > K.sasaranJanji(S, 'berani') * 1.12 ? 'berani' : p.laba > K.sasaranJanji(S, 'sedang') * 1.1 ? 'sedang' : 'hati');
-  S.dividen = g.dividen ?? (S.percaya < 60 || S.misi === 5 ? 2 : S.percaya < 75 ? 1 : 0); if (g.saham) K.terbitkan(S); if (g.utang) while (K.pinjam(S));
+  S.dividen = g.dividen ?? (S.percaya < 60 || S.misi === 4 ? 2 : S.percaya < 75 ? 1 : 0); if (g.saham) K.terbitkan(S); if (g.utang) while (K.pinjam(S));
   if (K.bolehSenin(S)) { const h = K.hargaSenin(S); if (S.uang < h && !g.hematAkhir) { let sisa = h - S.uang; const bisa = Math.max(0, S.nilai * .4 - S.hutang); if (bisa > sisa) while (S.uang < h && K.pinjam(S)); } K.ambilSenin(S); }
 }
 function tamatkan(g, seed, lihat) {

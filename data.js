@@ -2,6 +2,7 @@
 // Setelah mengubahnya, jalankan: node alat/simulasi.js
 const DATA = {
   modalAwal: 200000,
+  harum: 4,               // batas rating harian yang dihitung untuk Misi 6; harinya tidak harus berurutan
   target: 2500000,        // tabungan untuk membuka kios
   lamaHari: 60,           // detik pada kecepatan 1x
   pinjamanDudu: 100000,
@@ -27,11 +28,11 @@ const DATA = {
   gudang: 160,            // porsi bahan yang dapat disimpan
   tebakCuaca: .75,        // ketepatan perkiraan cuaca besok
 
-  // Cicilan gerobak dibayar setiap Minggu malam dan terus naik sampai lunas setelah 6 kali. Dua kali berturut-turut gagal membayar berarti gerobak ditarik.
-  cicilan: { awal: 190000, naik: 165000, denda: .2, kali: 6 },
+  // Cicilan gerobak dibayar setiap Minggu malam dan terus naik sampai lunas setelah 3 kali. Dua kali berturut-turut gagal membayar berarti gerobak ditarik.
+  cicilan: { awal: 190000, naik: 175000, denda: .2, kali: 3 },
 
   // Gerobak aus setiap hari. Kondisi buruk memperlambat kerja dan dapat membuat gerobak rusak.
-  rawat: { harian: 5, perGelas: .07, hujan: 4, jelek: 50, parah: 25, lambatJelek: 1.2, lambatParah: 1.5, biaya: 700 },
+  rawat: { harian: 7, perGelas: .07, hujan: 4, jelek: 50, parah: 25, lambatJelek: 1.3, lambatParah: 1.7, biaya: 700 },
 
   // Pesaing berpindah tempat setiap hari dan membagi pembeli di lokasi yang sama.
   lawan: { nama: 'Kopi Senin', ikut: .55, murah: .71, rentang: .32 },
@@ -100,10 +101,10 @@ const DATA = {
     { nama: 'Menu dingin', tugas: 'Beli kotak es, lalu jual 10 es kopi susu.', hadiah: 30000, tab: 'alat', ukur: 'eskosu', target: 10 },
     { nama: 'Tanggal jatuh tempo', tugas: 'Bayar cicilan gerobak pada Minggu malam.', hadiah: 30000, tab: 'stok', ukur: 'cicilan', target: 1 },
     { nama: 'Pesaing datang', tugas: 'Jual lebih banyak daripada Kopi Senin di tempat yang sama, dua kali.', hadiah: 50000, tab: 'harga', ukur: 'unggul', target: 2 },
-    { nama: 'Disukai pembeli', tugas: 'Capai rating 4,2.', hadiah: 60000, tab: 'tim', ukur: 'rating', target: 4.2 },
-    { nama: 'Hari yang ramai', tugas: 'Raih untung bersih Rp220.000 dalam satu hari.', hadiah: 80000, tab: 'lokasi', ukur: 'untung', target: 220000, rupiah: true },
+    { nama: 'Disukai pembeli', tugas: 'Tutup empat hari dengan rating 4 atau lebih.', hadiah: 60000, tab: 'tim', ukur: 'harum', target: 4, baru: true },
+    { nama: 'Hari yang ramai', tugas: 'Raih untung bersih Rp200.000 dalam satu hari.', hadiah: 80000, tab: 'lokasi', ukur: 'untung', target: 200000, rupiah: true, baru: true },
     { nama: 'Ratusan gelas', tugas: 'Jual 900 gelas kopi sejak hari pertama.', hadiah: 100000, tab: 'stok', ukur: 'gelas', target: 900 },
-    { nama: 'Dapat dipercaya', tugas: 'Bayar cicilan gerobak sebanyak tiga kali.', hadiah: 120000, tab: 'harga', ukur: 'cicilan', target: 3 },
+    { nama: 'Milik sendiri', tugas: 'Lunasi cicilan gerobak.', hadiah: 120000, tab: 'harga', ukur: 'lunas', target: 3 },
     { nama: 'Kios pertama', tugas: 'Kumpulkan Rp2.500.000 untuk membuka kios.', hadiah: 0, tab: 'harga', ukur: 'uang', target: 2500000, rupiah: true },
   ],
 

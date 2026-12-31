@@ -149,7 +149,7 @@ function kejadian2(a) {
 const tempatTunggu = i => { const k = tataKios(); return { x: k.x - 172 + i % 6 * 50, y: k.y + 34 + (i / 6 | 0) * 20 }; };
 function gerak2(dt) {
   for (const o of tokoh) {
-    if (o.pulang) { o.y = o.lewat ? garisTanah() + 30 : o.tetapY ?? o.y; o.x += o.arah * (o.lewat ? 95 : 140) * dt; o.jalan = true; continue; }
+    if (o.pulang) { o.y = o.lewat ? jalurLewat() : o.tetapY ?? o.y; o.x += o.arah * (o.lewat ? 95 : 140) * dt; o.jalan = true; continue; }
     const i = hari.antre.indexOf(o.p), u = i >= 0 ? tempat(i, E2.antreMaks) : tempatTunggu(Math.max(0, hari.tunggu.indexOf(o.p))), dx = u.x - o.x, dy = u.y - o.y, j = Math.hypot(dx, dy), v = 340 * dt; o.jalan = j > 2; o.kanan = o.jalan ? dx > 3 : !!u.kanan; if (j <= v) { o.x = u.x; o.y = u.y; } else { o.x += dx / j * v; o.y += dy / j * v; }
   }
   tokoh = tokoh.filter(o => o.x > -90 && o.x < W + 90);
@@ -161,6 +161,6 @@ function gambar2() {
   const kursi = []; if (hari) for (const p of hari.duduk) kursi[p.kursi] = p; gambarMeja(S, waktu, kursi);
   for (const o of tokoh.filter(o => !o.lewat).sort((a, b) => a.y - b.y)) { gambarPembeli(o, waktu, .92); if (o.bawa) benda(g, o.bawa, o.x + 24, o.y - 26, .55); }
   for (const o of tokoh) if (o.p) { const p = o.p, antre = p.tahap === 'antre'; g.save(); g.translate(o.x, o.y - 92); const kb = antre ? tata === 'sempit' && H < 640 && hari.antre.indexOf(p) > 1 ? .7 : .88 : .66; g.scale(kb, kb); balonPesan(0, 0, p.pesan.find((_, i) => i >= p.siap) || p.pesan[0], Math.max(0, p.sabar / p.maks), antre && p.proses > 0 ? p.proses : null); g.restore(); }
-  for (const o of tokoh) if (o.kata) balonKata(o.x, o.y - (o.lewat ? 84 : 94), o.kata);
+  for (const o of tokoh) if (o.kata) balonKata(o.x, o.y - (o.lewat ? o.naik ? 114 : 84 : 94), o.kata);
   if (S.cuaca === 'hujan') gambarHujan(waktu); const jam = hari ? Math.min(1, hari.t / hari.lama) : 0; if (jam > .6) { g.fillStyle = `rgba(255,110,60,${(jam - .6) * .4})`; g.fillRect(0, 0, W, H); } gambarTeks();
 }

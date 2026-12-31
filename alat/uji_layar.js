@@ -1,7 +1,7 @@
 // Membuka semua layar keenam babak pada banyak ukuran, lalu mencari isi yang terpotong, melewati tepi, atau sulit ditekan.
 // Jalankan di konsol browser: await eval(await (await fetch('alat/uji_layar.js')).text())
 // Simpanan permainan dikembalikan setelah selesai.
-(async (UKURAN = window.UKURAN_UJI || [[320, 568], [360, 640], [375, 667], [390, 844], [430, 932], [568, 320], [667, 375], [844, 390], [768, 1024], [1024, 768], [1366, 768], [1920, 1080], [2560, 1440]]) => {
+(async (UKURAN = window.UKURAN_UJI || [[320, 568], [351, 710], [360, 640], [375, 667], [390, 844], [412, 915], [430, 932], [568, 320], [667, 375], [844, 390], [768, 1024], [1024, 768], [1366, 768], [1920, 1080], [2560, 1440]]) => {
   const KUNCI = ['kopi-bubu', 'kopi-bubu-minggu', 'kopi-bubu-bisu'], lama = KUNCI.map(k => localStorage.getItem(k)), f = document.createElement('iframe'), masalah = new Map(); let n = 0;
   f.style.cssText = 'position:fixed;left:0;top:0;border:0;z-index:99;background:#fff'; f.src = location.pathname + '?uji'; document.body.append(f); await new Promise(ok => { f.onload = ok; });
   const w = f.contentWindow, J = s => w.eval(s); await J('siapMulai'); await w.document.fonts.ready; J('window.requestAnimationFrame = () => 0; bisu = true');

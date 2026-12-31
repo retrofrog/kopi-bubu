@@ -13,7 +13,7 @@ const TUTOR = [
   { di: 'main', sorot: '#stok', kata: 'Jika bahan hampir habis, kamu dapat membelinya di sini. Harganya lebih mahal daripada saat pagi.' },
   { di: 'main', sorot: '#laju', kata: 'Tombol ini mempercepat waktu. Selamat berjualan!' },
   { di: 'laporan', sorot: '.untung', kata: 'Hari pertama selesai! Untung bersih adalah hasil penjualan setelah dikurangi bahan, sewa, dan gaji. Periksa laporan ini setiap hari.' },
-  { di: 'kelola', sorot: '.kabar', kata: 'Satu hal penting! Gerobak ini dibeli dengan cicilan yang dibayar setiap Minggu malam sebanyak enam kali. Jika dua kali berturut-turut gagal dibayar, gerobaknya ditarik. Jadi, selalu sisihkan uangmu.' },
+  { di: 'kelola', sorot: '.kabar', kata: 'Satu hal penting! Gerobak ini dibeli dengan cicilan yang dibayar setiap Minggu malam sebanyak tiga kali. Jika dua kali berturut-turut gagal dibayar, gerobaknya ditarik. Jadi, selalu sisihkan uangmu.' },
 ];
 // Babak 2: hanya hal yang berbeda dari gerobak
 const TUTOR2 = [

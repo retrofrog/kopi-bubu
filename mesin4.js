@@ -26,7 +26,7 @@ const K4 = (() => {
   const daya = (S, c) => .3 + c.mutu / 100 * .7 + S.merek / 100 * .5 + (man(S, c) ? man(S, c).gaul : 0) * .04;
   function bagian(S, c) { const s = seninDi(S, c.d); if (!s) return 1; return batas(.5 + (daya(S, c) - (.55 + s.kuat / 100 * .75)) * .6 + (1 - S.harga) * .5 + (S.kampanye[c.d] ? E.senin.kampanye.bagian : 0) - (s.serang > 0 ? E.senin.serang : 0), .15, .9); }
   const mau = S => 1 / (1 + Math.exp((S.harga - 1.17 - S.merek / 500) * 9)) / .82;
-  const permintaan = (S, c) => peminat(S, c.d, c.konsep) * daya(S, c) * bagian(S, c) * kanibal(S, c.d, c.konsep, c.id) * mau(S) * (S.up.aplikasi ? 1.1 : 1);
+  const permintaan = (S, c) => peminat(S, c.d, c.konsep) * daya(S, c) * bagian(S, c) * kanibal(S, c.d, c.konsep, c.id) * mau(S) * (S.up.aplikasi ? 1.1 : 1) * (1 + (c.tingkat - 1) * E.cabang.daya);
   const biayaBahan = S => E.bahan[S.bahan].biaya - S.nego * E.nego.turun, gajiManajer = (S, k) => Math.round(E.manajer[k].gaji * S.manajer[k].gaji * (1 + .08 * S.manajer[k].level) / 100000) * 100000;
   // Hitungan satu cabang untuk satu minggu, dengan jatah pasokan tertentu
   function hitung(S, c, jatah = Infinity, faktor = 1, f = {}) {

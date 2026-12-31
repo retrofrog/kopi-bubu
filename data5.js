@@ -79,6 +79,8 @@ const DATA5 = {
     { nama: 'Mitra tepercaya', tugas: 'Miliki 10 gerai waralaba dengan mutu rata-rata 55 atau lebih.', hadiah: 120, tab: 'wilayah', ukur: 'mitra', target: 10 },
     { nama: 'Tuan rumah', tugas: 'Kuasai pangsa pasar 60% di tiga wilayah.', hadiah: 150, tab: 'pesaing', ukur: 'kuasa', target: 3 },
     { nama: 'Lima puluh gerai', tugas: 'Miliki 50 gerai di seluruh Indonesia.', hadiah: 250, tab: 'wilayah', ukur: 'gerai', target: 50 },
+    { nama: 'Dari Sumatra sampai Papua', tugas: 'Buka gerai di kesembilan wilayah.', hadiah: 300, tab: 'wilayah', ukur: 'wilayah', target: 9 },
+    { nama: 'Kebun yang luas', tugas: 'Penuhi seluruh kebutuhan biji dari kebun mitra selama satu bulan dengan 80 gerai atau lebih.', hadiah: 400, tab: 'pasokan', ukur: 'luas', target: 1 },
     { nama: 'Perusahaan raksasa', tugas: 'Kumpulkan Rp18 miliar untuk membangun kantor pusat.', hadiah: 0, tab: 'program', ukur: 'uang', target: 18000, rupiah: true },
   ],
 

@@ -13,7 +13,7 @@ const DATA3 = {
     rubah:   { nama: 'Pasangan', dasar: 13, orang: [2], makan: .5, tahan: 1.12, sabar: 18, lama: 10, kerja: .75, libur: 1.4, sif: [.5, 1.5], suka: { hangat: 2, tenang: .4, ramai: .3, main: -.9 }, info: 'Ingin suasana hangat dengan lampu, sofa, dan tanaman.' },
     domba:   { nama: 'Keluarga', dasar: 10, orang: [3, 3, 4], makan: .75, tahan: 1.02, sabar: 17, lama: 10, kerja: .55, libur: 1.8, sif: [.9, 1.1], suka: { main: 2.2, ramai: .6, hangat: .5, tenang: -.3 }, info: 'Datang bertiga atau berempat dan ingin dekat sudut bermain.' },
   },
-  antar: { dasar: 24, potong: .82, nama: 'Pesan antar' }, // pengemudi ojek mengambil pesanan tanpa duduk
+  antar: { dasar: 34, potong: .92, nama: 'Pesan antar' }, // pengemudi ojek mengambil pesanan tanpa duduk
 
   // aura: suasana yang disebarkan ke meja di sekitarnya. Penuh pada jarak satu petak, setengah pada jarak dua petak.
   perabot: {
@@ -89,9 +89,10 @@ const DATA3 = {
     { nama: 'Ruangan pertama', tugas: 'Selesaikan hari pertama di coffee shop.', hadiah: 300000, tab: 'denah', ukur: 'hari', target: 1 },
     { nama: 'Betah di sini', tugas: 'Siapkan meja dengan kecocokan 75% untuk dua jenis pelanggan.', hadiah: 400000, tab: 'denah', ukur: 'cocok', target: 2 },
     { nama: 'Acara perdana', tugas: 'Adakan acara yang berbeda sebanyak dua macam.', hadiah: 400000, tab: 'acara', ukur: 'acara', target: 2 },
-    { nama: 'Rebut pelanggan', tugas: 'Capai pamor 65 pada dua jenis pelanggan.', hadiah: 600000, tab: 'pelanggan', ukur: 'pamor', target: 2 },
     { nama: 'Ruang penuh', tugas: 'Layani 65 rombongan dalam satu hari.', hadiah: 800000, tab: 'usaha', ukur: 'layani', target: 65 },
-    { nama: 'Kebanggaan kota', tugas: 'Tutup delapan hari dengan rating 4,3 atau lebih.', hadiah: 1000000, tab: 'pelanggan', ukur: 'harum', target: 8 },
+    { nama: 'Rebut pelanggan', tugas: 'Capai pamor 65 pada dua jenis pelanggan.', hadiah: 600000, tab: 'pelanggan', ukur: 'pamor', target: 2 },
+    { nama: 'Kebanggaan kota', tugas: 'Tutup delapan hari dengan rating 4,3 atau lebih.', hadiah: 1000000, tab: 'pelanggan', ukur: 'harum', target: 8, baru: true },
+    { nama: 'Selalu ramai', tugas: 'Layani 1.800 rombongan atau pesanan antar.', hadiah: 1500000, tab: 'acara', ukur: 'rombongan', target: 1800 },
     { nama: 'Cabang baru', tugas: 'Kumpulkan Rp60.000.000 untuk membuka cabang.', hadiah: 0, tab: 'usaha', ukur: 'uang', target: 60000000, rupiah: true },
   ],
 

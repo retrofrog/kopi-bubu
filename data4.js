@@ -31,7 +31,7 @@ const DATA4 = {
   dapur: { k: 2, b: 1 },
   buka: { denah: 1 },
 
-  cabang: { biaya: [55000000, 45000000, 80000000], kapasitas: [900, 1500, 2300], upah: [6000000, 10000000, 15000000], sewa: [1, 1.45, 2] }, // biaya buka, lalu biaya naik tingkat
+  cabang: { biaya: [55000000, 36000000, 64000000], kapasitas: [900, 1500, 2300], upah: [6000000, 10000000, 15000000], sewa: [1, 1.45, 2], daya: .35 }, // daya: tambahan pelanggan setiap naik tingkat; biaya buka, lalu biaya naik tingkat
   kanibal: { dekat: .1, sama: .1 }, // cabang Bubu yang bersebelahan berebut pelanggan, lebih parah jika konsepnya sama
 
   // Keahlian 1 sampai 5. mutu: menjaga mutu. gesit: menambah kapasitas. hemat: menekan biaya. gaul: menarik pelanggan.
@@ -66,7 +66,7 @@ const DATA4 = {
 
   // Si Senin mengincar distrik cabangmu yang paling untung. Cabangnya menguat setiap minggu jika dibiarkan.
   // tekan: penurunan merek per cabang Senin. bujuk: penurunan semangat manajer di distrik yang sedang diserang.
-  senin: { awal: ['kantor'], mulai: 3, jeda: 3, maks: 9, kuat: 58, tumbuh: 2.2, usir: .6, minggu: 2, kampanye: { biaya: 12000000, bagian: .16, lama: 2, lemah: 14 }, serang: .2, lamaSerang: 3, peluangSerang: .12, tambahSerang: .03, tekan: .16, bujuk: 7 },
+  senin: { awal: ['kantor'], mulai: 3, jeda: 3, maks: 9, kuat: 58, tumbuh: 2.6, usir: .6, minggu: 2, kampanye: { biaya: 12000000, bagian: .16, lama: 2, lemah: 14 }, serang: .2, lamaSerang: 3, peluangSerang: .12, tambahSerang: .03, tekan: .2, bujuk: 7 },
   survei: 3000000, nego: { turun: .012, maks: 5 },
   masalah: { peluang: .28, mutu: -9, daftar: ['Mesin espresso sering macet.', 'Dua karyawan berselisih.', 'Toilet cabang rusak.', 'Banyak ulasan buruk minggu ini.', 'Persediaan sering salah hitung.'] },
 
@@ -77,8 +77,10 @@ const DATA4 = {
     { nama: 'Pasokan lancar', tugas: 'Naikkan dapur pusat ke tingkat 2.', hadiah: 10000000, tab: 'pusat', ukur: 'dapur', target: 1 },
     { nama: 'Orang kepercayaan', tugas: 'Miliki tiga cabang dengan mutu 65 atau lebih.', hadiah: 15000000, tab: 'manajer', ukur: 'mutu', target: 3 },
     { nama: 'Rebut wilayah', tugas: 'Buat Si Senin menutup satu cabangnya.', hadiah: 25000000, tab: 'pesaing', ukur: 'usir', target: 1 },
-    { nama: 'Merek kesayangan', tugas: 'Capai kekuatan merek 60.', hadiah: 25000000, tab: 'strategi', ukur: 'merek', target: 60 },
+    { nama: 'Empat penjuru', tugas: 'Miliki empat cabang yang sudah buka.', hadiah: 20000000, tab: 'cabang', ukur: 'cabang', target: 4 },
     { nama: 'Lima cabang untung', tugas: 'Miliki lima cabang yang untung pada minggu yang sama.', hadiah: 30000000, tab: 'cabang', ukur: 'untung', target: 5 },
+    { nama: 'Ada di mana-mana', tugas: 'Miliki enam cabang yang sudah buka.', hadiah: 40000000, tab: 'cabang', ukur: 'cabang', target: 6 },
+    { nama: 'Merek kesayangan', tugas: 'Capai kekuatan merek 60.', hadiah: 25000000, tab: 'strategi', ukur: 'merek', target: 60 },
     { nama: 'Jaringan nasional', tugas: 'Kumpulkan Rp750.000.000 untuk menembus kota lain.', hadiah: 0, tab: 'strategi', ukur: 'uang', target: 750000000, rupiah: true },
   ],
 

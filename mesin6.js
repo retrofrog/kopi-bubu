@@ -53,7 +53,7 @@ const K6 = (() => {
   // perusahaan yang ternyata bermasalah merugi terus dan belum membantu divisi sampai diperbaiki
   function perbaikiPT(S, k) { const p = S.pt[k], q = E.perusahaan[k]; if (!p.sakit || !bayar(S, biayaPerbaiki(k))) return false; p.sakit = false; if (q.skala) S.div[q.bantu].skala += q.skala; return true; }
   const hargaSenin = S => E.senin.harga + S.kuat * E.senin.hargaKuat, bolehSenin = S => S.misi === E.misi.length && !S.menang, ambilSenin = S => bolehSenin(S) && bayar(S, hargaSenin(S)) && (S.menang = true);
-  const ukuran = { bursa: S => S.bursa ? 1 : 0, sumber: S => DIV.filter(d => S.div[d].laba >= 2).length, punya: S => PT.filter(k => S.pt[k].punya && !S.pt[k].sakit).length, percaya: S => S.percaya, nilai: S => S.nilai, menang: S => S.menang ? 1 : 0 };
+  const ukuran = { bursa: S => S.bursa ? 1 : 0, kuat4: S => DIV.filter(d => S.div[d].laba >= 5).length, sumber: S => DIV.filter(d => S.div[d].laba >= 2).length, punya: S => PT.filter(k => S.pt[k].punya && !S.pt[k].sakit).length, percaya: S => S.percaya, nilai: S => S.nilai, menang: S => S.menang ? 1 : 0 };
   const kemajuan = S => { const m = E.misi[S.misi - 1]; return [Math.min(m.target, (ukuran[m.ukur] || (S => S.stat[m.ukur]))(S)), m.target]; };
   function selesaikanMisi(S) { const a = []; while (S.misi < E.misi.length && kemajuan(S)[0] >= kemajuan(S)[1]) { const m = E.misi[S.misi - 1]; S.uang += m.hadiah; a.push(m); S.misi++; } return a; }
 

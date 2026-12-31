@@ -10,9 +10,14 @@ const kotak = (c, x, y, w, h, r, isi, garis, tebal = 3) => { c.beginPath(); c.ro
 const bulat = (c, x, y, a, b, isi) => { c.beginPath(); c.ellipse(x, y, a, b, 0, 0, TAU); c.fillStyle = isi; c.fill(); };
 const tulis = (c, s, x, y, u, isi, tebal = 800, rata = 'center') => { c.font = `${tebal} ${u}px Grandstander,sans-serif`; c.textAlign = rata; c.textBaseline = 'middle'; c.fillStyle = isi; c.fillText(s, x, y); };
 // Benda berdiri di titik tanah (x, y)
+const simpanKecil = new Map(); let pikselKecil = 0;
+function kecilkan(kunci, i, sx, sy, sw, sh, w, h) { // w dan h dalam piksel layar
+  const pw = Math.max(1, Math.ceil(w)), ph = Math.max(1, Math.ceil(h)), k = kunci + '|' + pw + 'x' + ph, ada = simpanKecil.get(k); if (ada) return ada;
+  if (pikselKecil > 16e6) { simpanKecil.clear(); pikselKecil = 0; } const e = document.createElement('canvas'); e.width = pw; e.height = ph; const c = e.getContext('2d'); c.imageSmoothingQuality = 'high'; c.drawImage(i, sx, sy, sw, sh, 0, 0, pw, ph); simpanKecil.set(k, e); pikselKecil += pw * ph; return e;
+}
 function benda(c, n, x, y, k = 1, balik = false) {
   const [w, h, b] = ASET[n], i = GBR[n]; if (!i.width) return;
-  c.save(); c.translate(x, y); c.scale(balik ? -k : k, k); c.drawImage(i, -w / 2 * U, -(h - b) * U, w * U, h * U); c.restore();
+  c.save(); c.translate(x, y); c.scale(balik ? -k : k, k); const s = k * Z * R; c.drawImage(i.width > w * U * s * 1.3 ? kecilkan(n, i, 0, 0, i.width, i.height, w * U * s, h * U * s) : i, -w / 2 * U, -(h - b) * U, w * U, h * U); c.restore();
 }
 
 // ---------- ukuran dan tata letak ----------
@@ -40,6 +45,8 @@ function tempat(i, muat) { // posisi antrean ke-i
   if (tata !== 'lebar') { const d = (W - 14) / muat; return { x: 7 + (i + .5) * d, y: H - 16 }; }
   const a = tataGerobak().x + 178; return { x: a + i * Math.min(116, (W - a - 48) / Math.max(1, muat - 1)), y: H - 26 };
 }
+// Orang yang hanya lewat berjalan di trotoar depan pada ponsel tegak, supaya tidak tersembunyi di belakang gerobak atau kios.
+const jalurLewat = () => tata === 'sempit' ? tataGerobak().y + (H - tataGerobak().y) * (kios ? .72 : .5) : garisTanah() + (kios ? 30 : 34);
 const garisTanah = () => tataGerobak().y - (tata === 'dekat' ? 34 : 44);
 
 // ---------- latar ----------
@@ -76,7 +83,7 @@ function gambarAwan(cuaca, t) { const n = cuaca === 'hujan' ? 'awan-hujan' : 'aw
 // aksi: 'diam', 'senang', atau 'jalan'. Gambar aslinya menghadap ke kanan.
 function gambarOrang(n, x, y, t, aksi = 'diam', balik = false, k = 1) {
   const i = GBR[n]; if (!i.width) return; const f = aksi === 'jalan' ? 20 + (t * 17 | 0) % 12 : aksi === 'senang' ? 12 + (t * 11 | 0) % 8 : (t * 7 + x * .1 | 0) % 12;
-  g.save(); g.translate(x, y); g.scale(balik ? -k : k, k); g.drawImage(i, f % KOLOM * FW, (f / KOLOM | 0) * FH, FW, FH, -LEBAR / 2, -TINGGI * .865, LEBAR, TINGGI); g.restore();
+  g.save(); g.translate(x, y); g.scale(balik ? -k : k, k); const s = k * Z * R, sx = f % KOLOM * FW, sy = (f / KOLOM | 0) * FH; if (FW > LEBAR * s * 1.3) g.drawImage(kecilkan(n + f, i, sx, sy, FW, FH, LEBAR * s, TINGGI * s), -LEBAR / 2, -TINGGI * .865, LEBAR, TINGGI); else g.drawImage(i, sx, sy, FW, FH, -LEBAR / 2, -TINGGI * .865, LEBAR, TINGGI); g.restore();
 }
 const bayangan = (x, y, r) => bulat(g, x, y, r, r * .19, '#3b1f3f2b');
 function gambarGerobak(t, S, senang, kru) {

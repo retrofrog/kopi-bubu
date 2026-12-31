@@ -30,9 +30,9 @@ function perbaruiSimpanan(s) {
 }
 const terbuka = (S, tab) => S.misi >= D.buka[tab];
 // Kemajuan misi yang sedang berjalan: [sekarang, target]
-function kemajuan(S) { const m = D.misi[S.misi - 1]; return m ? [Math.min(m.target, m.ukur === 'uang' ? S.uang : m.ukur === 'rating' ? S.rating : m.ukur === 'gelas' ? S.total.gelas : S.stat[m.ukur]), m.target] : [1, 1]; }
+function kemajuan(S) { const m = D.misi[S.misi - 1]; return m ? [Math.min(m.target, m.ukur === 'uang' ? S.uang : m.ukur === 'rating' ? S.rating : m.ukur === 'gelas' ? S.total.gelas : m.ukur === 'lunas' ? S.cicilanKe - (S.tunggakan ? 1 : 0) : S.stat[m.ukur] || 0), m.target] : [1, 1]; }
 // Menyelesaikan misi yang targetnya tercapai. Misi terakhir selesai saat pemain membuka kios.
-function selesaikanMisi(S) { const beres = []; while (S.misi < D.misi.length && kemajuan(S)[0] >= kemajuan(S)[1]) { const m = D.misi[S.misi - 1]; S.uang += m.hadiah; beres.push(m); S.misi++; } return beres; }
+function selesaikanMisi(S) { const beres = []; while (S.misi < D.misi.length && kemajuan(S)[0] >= kemajuan(S)[1]) { const m = D.misi[S.misi - 1]; S.uang += m.hadiah; beres.push(m); S.misi++; if (D.misi[S.misi - 1].baru) S.stat[D.misi[S.misi - 1].ukur] = 0; /* misi ini dihitung sejak dimulai */ } return beres; }
 
 const namaHari = S => D.namaHari[(S.hari - 1) % 7];
 const akhirPekan = S => (S.hari - 1) % 7 > 4;
@@ -222,6 +222,7 @@ class Hari {
     S.total.gelas += c.gelas; S.total.omzet += c.omzet + c.tip;
     const L = { hari: S.hari, nama: namaHari(S), cuaca: S.cuaca, lokasi: S.lokasi, kerja, ...c, modal: Math.round(c.modal), dadakan: Math.round(c.dadakan), esCair, cair, susuBasi, basi, sewa, gaji, cicil, cicilan, tagih, telat, lunas: tempo && lunas(S), lawan, untung: Math.round(c.omzet + c.tip - c.modal - cair - basi - sewa - gaji + c.lain - c.dadakan), ratingAkhir: S.rating };
     const t = S.stat; t.hari++; if (kerja.length) t.karyawan++; t.eskosu += c.jual.eskosu || 0; t.untung = Math.max(t.untung, L.untung);
+    S.stat.harum = (S.stat.harum || 0) + (S.rating >= D.harum ? 1 : 0);
     S.riwayat.push({ hari: S.hari, untung: L.untung, gelas: c.gelas }); return L;
   }
 }

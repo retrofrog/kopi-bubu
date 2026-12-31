@@ -1,6 +1,7 @@
 // Babak 5: jaringan nasional di peta Nusantara. Aturannya ada di mesin5.js. Uang dalam juta rupiah.
 const E5 = K5.E, LP = 1330, TP = 560; // ukuran peta dalam piksel logis
 let pilihR = null, geserX = 0, seret = null; // wilayah yang dipilih dan pergeseran peta pada layar sempit
+const SINGKAT = { sumut: 'Sumut', sumsel: 'Sumsel', jateng: 'Jateng', jatim: 'Jatim' }; // nama pendek untuk peta di layar kecil
 const uang5 = n => { const a = Math.abs(n), s = n < 0 ? '-' : ''; return a >= 1000 ? `${s}Rp${(a / 1000).toFixed(2).replace(/\.?0+$/, '').replace('.', ',')} miliar` : `${s}Rp${Math.round(a)} jt`; }, pendek5 = n => uang5(n).replace(' miliar', ' M'), kebunSisa = () => K5.KEB.some(k => K5.biayaLahan(S, k)), namaW = r => E5.wilayah[r].nama, bulatT = n => des(n).replace(/,0$/, ''), tonS = n => des(n) + ' ton';
 
 // ---------- peta ----------
@@ -17,7 +18,7 @@ function gambar5() {
     const w = S.wil[r], t = titikW(r), n = K5.gerai(S, r), ada = n + w.rencana + w.rencanaMitra; if (pilihR === r && layar === 'kelola') { g.beginPath(); g.ellipse(t.x, t.y - 8, 66, 36, 0, 0, TAU); g.fillStyle = '#ffd04266'; g.fill(); g.strokeStyle = '#e0445b'; g.lineWidth = 4; g.stroke(); }
     if (w.roastery) benda(g, 'roastery', t.x + 45, t.y - 16, .2 + w.roastery * .03); if (w.mitra) benda(g, 'cab-keluarga', t.x + 17, t.y + 4, .2 + Math.min(10, w.mitra) * .008); if (w.milik) benda(g, 'cab-hangat', t.x - (w.mitra ? 14 : 0), t.y + 6, .23 + Math.min(14, w.milik) * .009); if (!n) benda(g, ada ? 'e-rusak' : 'i-lokasi', t.x, t.y + 4, .42);
     if (S.incar === r && K5.terbuka(S, 'pesaing')) { const y = t.y - 62 + Math.sin(waktu * 4) * 3; bulat(g, t.x - 40, y, 17, 17, '#7a63ad'); g.drawImage(GBR['w-senin'], t.x - 55, y - 15, 30, 30); }
-    labelPeta(t.x + ({ jateng: -7, jatim: 6 }[r] || 0), t.y + 11, namaW(r) + (n ? ` ${n}` : ''), n ? '#e2f6e4' : '#fffaf0'); if (n) { kotak(g, t.x - 36, t.y + 37, 72, 9, 4.5, '#9a86c9', TINTA, 2); kotak(g, t.x - 35, t.y + 38, Math.max(6, 70 * w.pangsa / 100), 7, 3.5, w.pangsa < 40 ? '#f0566b' : w.pangsa < 60 ? '#ffd042' : '#5bbf7a'); }
+    const turun = Z < .75 && r === 'jateng' ? 30 : 0, tl = turun + labelPeta(t.x + ({ jateng: turun ? 0 : -7, jatim: 6, jakarta: turun ? 0 : -4 }[r] || 0), t.y + 11 + turun, (Z < .75 && SINGKAT[r] || namaW(r)) + (n ? ` ${n}` : ''), n ? '#e2f6e4' : '#fffaf0') - 24; if (n) { kotak(g, t.x - 36, t.y + 37 + tl, 72, 9, 4.5, '#9a86c9', TINTA, 2); kotak(g, t.x - 35, t.y + 38 + tl, Math.max(6, 70 * w.pangsa / 100), 7, 3.5, w.pangsa < 40 ? '#f0566b' : w.pangsa < 60 ? '#ffd042' : '#5bbf7a'); }
   }
   if (hari) for (const [i, k] of hari.awal.kirim.filter(k => k.dari !== k.ke).entries()) { const p = K5.jalur(S, k.dari, k.ke), titik = p.map(titikW), u = (hari.t / E5.lamaMinggu * .55 + i * .29) % 1, v = titikSepanjang(titik, u), laut = E5.wilayah[p[v.i]].rute[p[v.i + 1]] === 'laut'; benda(g, laut ? 'kapal' : 'van', v.x, v.y + 8 + (laut ? Math.sin(waktu * 3 + i) * 2 : 0), laut ? .3 : .3, !v.kanan); }
   gambarTeks();
@@ -32,6 +33,8 @@ addEventListener('pointercancel', () => { seret = null; });
 const AHLI5 = { mutu: 'Mutu', tumbuh: 'Tumbuh', hemat: 'Hemat', gaul: 'Gaul' }, warnaMutu = n => n < 45 ? 'm' : n < 60 ? 'k' : '';
 function saran5(p) {
   if (S.uang < 0) return ['Uang kita minus! Jika bulan depan masih minus, perusahaan kita bangkrut. Hentikan promosi dan kurangi pengeluaran.', 'wilayah']; const kosong = K5.WIL.find(r => K5.gerai(S, r) && !S.wil[r].direktur), kalah = K5.WIL.find(r => K5.gerai(S, r) && S.wil[r].pangsa < 40 && !S.wil[r].promosi);
+  if (S.misi === 7) { const r = K5.WIL.find(r => !K5.gerai(S, r) && !S.wil[r].rencana && !S.wil[r].rencanaMitra); if (r && (S.uang > E5.gerai.biaya || S.pendaftar > K5.rencanaMitra(S))) return [`Kita belum hadir di ${namaW(r)}. Satu gerai saja sudah cukup untuk misi ini.`, 'wilayah', r]; }
+  if (S.misi === 8 && p.beli > .05 && kebunSisa()) return ['Misi ini memerlukan panen yang lebih besar. Perluas lahan kebun mitra, lalu jalankan pada bulan panen raya.', 'pasokan'];
   if (p.total > p.kapasitas * 1.02) return ['Roastery kita tidak sanggup memanggang biji untuk semua gerai. Bangun atau perbesar roastery.', 'wilayah', 'jakarta']; if (p.beli > 1 && kebunSisa()) return [`Persediaan biji kurang ${tonS(p.beli)}. Kita harus membelinya di pasar dunia seharga ${uang5(p.biayaDunia)}. Tambah kebun mitra atau perluas lahannya agar lebih hemat.`, 'pasokan'];
   const beda = K5.WIL.find(r => K5.gerai(S, r) > 2 && K5.fit(S, r) < 1 && K5.selera(S, r).some(k => K5.racikanBoleh(S, r, k))); if (beda) return [`Racikan di ${namaW(beda)} tidak lagi sesuai dengan selera pelanggan. Ganti racikannya.`, 'wilayah', beda];
   if (kalah) return [`Pangsa kita di ${namaW(kalah)} hanya ${Math.round(S.wil[kalah].pangsa)}%. Jalankan promosi sebelum gerainya tutup.`, 'wilayah', kalah]; if (!S.pilihan) return ['Pilih satu program untuk bulan ini. Programnya gratis, jadi sayang jika dilewatkan.', 'program']; if (kosong) return [`${namaW(kosong)} belum memiliki direktur. Penjualannya berkurang 30%, dan kita tidak dapat menambah gerai di sana.`, 'wilayah', kosong];

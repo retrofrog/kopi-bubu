@@ -61,7 +61,7 @@ const K5 = (() => {
   // Program yang memengaruhi bulan berjalan dipilih di awal, sebelum bulan dijalankan.
   function pilihProgram(S, k, rng = Math.random) { if (S.pilihan || !S.tawaran.includes(k)) return false; S.pilihan = k; jalankanProgram(S, k, rng); return true; }
   const mitraBaik = S => { const a = WIL.filter(r => S.wil[r].mitra), n = a.reduce((x, r) => x + S.wil[r].mitra, 0); return n && a.reduce((x, r) => x + S.wil[r].mutu * S.wil[r].mitra, 0) / n >= 55 ? n : 0; };
-  const ukuran = { uang: S => S.uang, wilayah: S => WIL.filter(r => gerai(S, r)).length, mitra: mitraBaik, kuasa: S => WIL.filter(r => gerai(S, r) && S.wil[r].pangsa >= 60).length, gerai: semua };
+  const ukuran = { uang: S => S.uang, wilayah: S => WIL.filter(r => gerai(S, r)).length, mitra: mitraBaik, luas: S => S.stat.luas || 0, kuasa: S => WIL.filter(r => gerai(S, r) && S.wil[r].pangsa >= 60).length, gerai: semua };
   const kemajuan = S => { const m = E.misi[S.misi - 1]; return [Math.min(m.target, (ukuran[m.ukur] || (S => S.stat[m.ukur]))(S)), m.target]; };
   function selesaikanMisi(S) { const a = []; while (S.misi < E.misi.length && kemajuan(S)[0] >= kemajuan(S)[1]) { const m = E.misi[S.misi - 1]; S.uang += m.hadiah; a.push(m); S.misi++; } return a; }
 
@@ -82,7 +82,7 @@ const K5 = (() => {
       const biaya = p.biayaKebun + p.biayaDunia + p.ongkos + p.rawat + p.nganggur; untung -= biaya; S.uang += untung; untung += this.lain;
       // persediaan biji: panen bercampur dengan isi gudang
       const masuk = p.masuk + p.beli, mutuMasuk = (p.panen.reduce((a, [k, t]) => a + t * E.kebun[k].mutu, 0) + p.beli * E.dunia.mutu) / Math.max(.01, masuk), sebelum = S.biji; S.mutuBiji = (S.mutuBiji * sebelum + mutuMasuk * masuk) / Math.max(.01, sebelum + masuk); const sisa = Math.max(0, sebelum + masuk - p.terpanggang), lebih = Math.max(0, sisa - muatGudang(S)); S.biji = sisa - lebih; const jualLebih = lebih * 1.6; S.uang += jualLebih; untung += jualLebih;
-      if (p.beli < .05 && semua(S) >= 15 && p.terpanggang > p.total * .97) S.stat.mandiri++; if (S.kunci > 0) S.kunci--; S.dunia = batas(S.dunia + (E.dunia.harga - S.dunia) * .3 + (rng() - .5) * 1.4, E.dunia.min, E.dunia.maks);
+      if (p.beli < .05 && semua(S) >= 15 && p.terpanggang > p.total * .97) { S.stat.mandiri++; if (semua(S) >= 80) S.stat.luas = (S.stat.luas || 0) + 1; } if (S.kunci > 0) S.kunci--; S.dunia = batas(S.dunia + (E.dunia.harga - S.dunia) * .3 + (rng() - .5) * 1.4, E.dunia.min, E.dunia.maks);
       for (const r of WIL) { // gerai baru, mutu, dan pangsa pasar
         const w = S.wil[r], baru = w.rencana + w.rencanaMitra; if (baru) { if (!gerai(S, r)) { w.pangsa = 24 + S.merek * .2; w.mutu = 50; kabar.push(['cab-hangat', `Kopi Bubu hadir di ${E.wilayah[r].nama}!`]); } w.milik += w.rencana; w.mitra += w.rencanaMitra; w.rencana = w.rencanaMitra = 0; } if (!gerai(S, r)) { w.promosi = false; continue; }
         const isi = p.wil[r] ? p.wil[r].isi : 1; w.mutu = batas(w.mutu + (sasaranMutu(S, r) - w.mutu) * .3 - (1 - isi) * 14 - (baru > 2 ? 2 : 0), 5, 100); w.pangsa = batas(w.pangsa + (sasaranPangsa(S, r) - w.pangsa) * .3 - (1 - isi) * 10, 3, 95); if (w.promosi) S.senin[r] = Math.max(5, S.senin[r] - E.promosi.lemah); if (w.pangsa > 65) S.senin[r] = Math.max(5, S.senin[r] - 2);

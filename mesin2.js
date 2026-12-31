@@ -78,7 +78,7 @@ const K2 = (() => {
   function rekrut(S, k) { if (S.orang[k].punya || !bayar(S, E.orang[k].kontrak)) return false; S.orang[k].punya = true; return true; }
   const biayaLatih = (S, k) => E.latih.harga * (1 + S.orang[k].latih);
   function latih(S, k, b) { if (ahli(S, k, b) >= 5 || !bayar(S, biayaLatih(S, k))) return false; S.orang[k][b]++; S.orang[k].latih++; return true; }
-  const kemajuan = S => { const m = E.misi[S.misi - 1], v = { uang: S.uang, rating: S.rating, nyaman: nyaman(S) }[m.ukur] ?? S.stat[m.ukur]; return [Math.min(m.target, v), m.target]; };
+  const kemajuan = S => { const m = E.misi[S.misi - 1], v = { uang: S.uang, rating: S.rating, nyaman: nyaman(S), pembeli: S.total.pembeli }[m.ukur] ?? S.stat[m.ukur]; return [Math.min(m.target, v), m.target]; };
   function selesaikanMisi(S) { const a = []; while (S.misi < E.misi.length && kemajuan(S)[0] >= kemajuan(S)[1]) { const m = E.misi[S.misi - 1]; S.uang += m.hadiah; a.push(m); S.misi++; } return a; }
 
   // ---------- satu hari di kios ----------

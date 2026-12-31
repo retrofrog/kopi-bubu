@@ -208,7 +208,8 @@ document.addEventListener('visibilitychange', () => { if (document.hidden && lay
 
 // ---------- kejadian dari mesin ----------
 const apung = (x, y, s, w = '#fff', lama = 1.3) => teks.push({ x, y, s, w, t: 0, lama });
-const lewat = (tipe, s) => { if (tokoh.filter(o => o.lewat).length < 5) tokoh.push({ id: 'l' + Math.random(), tipe, warna: Math.random() * 2 | 0, x: W + 60, y: 0, pulang: true, arah: -1, kata: s, lewat: true }); };
+let naikBalon = false; // balon orang lewat berselang tingginya supaya tidak bertumpuk
+const lewat = (tipe, s) => { if (tokoh.filter(o => o.lewat).length < 5) tokoh.push({ id: 'l' + Math.random(), tipe, warna: Math.random() * 2 | 0, x: W + 60, y: 0, pulang: true, arah: -1, kata: s, lewat: true, naik: (naikBalon = !naikBalon) }); };
 function kejadian(a) {
   if (S.babak === 6) return kejadian6(a); if (S.babak === 5) return kejadian5(a); if (S.babak === 4) return kejadian4(a); if (S.babak === 3) return kejadian3(a);
   if (S.babak === 2) return kejadian2(a);
@@ -225,7 +226,7 @@ function kejadian(a) {
 }
 function isi(e, s) { if (e.textContent !== String(s)) e.textContent = s; }
 function hud() {
-  if (!S) return; isi($('#uang'), S.babak === 6 ? pendek6(S.uang) : S.babak === 5 ? pendek5(S.uang) : W * Z < 431 && Math.abs(uangTampil) >= (W * Z < 350 ? 1e7 : 1e8) ? jt(uangTampil) : rp(uangTampil)); isi($('#rating'), S.babak === 6 ? Math.round(S.percaya) : S.babak > 3 ? Math.round(S.merek) : des(S.rating)); $('#uang').parentElement.classList.toggle('minus', S.uang < 0); const gm = $('#rating').previousElementSibling, sr = S.babak > 3 ? 'assets/i-promo.webp' : 'assets/bintang.webp'; if (gm.getAttribute('src') !== sr) { gm.src = sr; gm.alt = S.babak > 3 ? S.babak === 6 ? 'Kepercayaan investor' : 'Kekuatan merek' : 'Rating'; } $('#waktu').style.display = $('#btnJeda').style.display = hari ? '' : 'none'; if (!hari) return;
+  if (!S) return; isi($('#uang'), S.babak === 6 ? pendek6(S.uang) : S.babak === 5 ? pendek5(S.uang) : W * Z < 431 && Math.abs(uangTampil) >= (W * Z < 420 ? 1e7 : 1e8) ? jt(uangTampil) : rp(uangTampil)); isi($('#rating'), S.babak === 6 ? Math.round(S.percaya) : S.babak > 3 ? Math.round(S.merek) : des(S.rating)); $('#uang').parentElement.classList.toggle('minus', S.uang < 0); const gm = $('#rating').previousElementSibling, sr = S.babak > 3 ? 'assets/i-promo.webp' : 'assets/bintang.webp'; if (gm.getAttribute('src') !== sr) { gm.src = sr; gm.alt = S.babak > 3 ? S.babak === 6 ? 'Kepercayaan investor' : 'Kekuatan merek' : 'Rating'; } $('#waktu').style.display = $('#btnJeda').style.display = hari ? '' : 'none'; if (!hari) return;
   const f = Math.min(1, hari.t / (hari.lama || D.lamaHari)), j = 7 + f * (hari.lama ? 14 : 10), c = hari.catat; $('#waktu i').style.width = f * 100 + '%'; if (S.babak === 6) return hud6(); if (S.babak === 5) return hud5(); if (S.babak === 4) return hud4();
   isi($('#waktu span'), hari.buka ? `${String(j | 0).padStart(2, '0')}.${j % 1 < .5 ? '00' : '30'}` : 'Tutup'); isi($('#aLaku span'), c.gelas); isi($('#aAntre span'), hari.antre.length); isi($('#aPergi span'), c.pergi + c.mahal + c.habis + c.penuh);
   if (S.babak === 3) return hud3();
@@ -240,7 +241,7 @@ function maju(dt) { // dt dalam detik permainan
   if (hari && layar === 'main' && !langkahTutor()) {
     hari.langkah(dt); for (const a of hari.acara.splice(0)) kejadian(a);
     if (S.babak > 4) {} else if (S.babak === 4) gerak4(dt); else if (S.babak === 3) gerak3(dt); else if (S.babak === 2) gerak2(dt); else for (const o of tokoh) {
-      if (o.pulang) { if (o.lewat) o.y = garisTanah() + 34; o.x += o.arah * (o.lewat ? 95 : 130) * dt; o.jalan = true; continue; }
+      if (o.pulang) { if (o.lewat) o.y = jalurLewat(); o.x += o.arah * (o.lewat ? 95 : 130) * dt; o.jalan = true; continue; }
       const u = tempat(hari.antre.indexOf(o.antre), D.antreMaks), dx = u.x - o.x, dy = u.y - o.y, j = Math.hypot(dx, dy), v = 330 * dt; o.jalan = j > 2; o.kanan = o.jalan ? dx > 3 : !!u.kanan; if (j <= v) { o.x = u.x; o.y = u.y; } else { o.x += dx / j * v; o.y += dy / j * v; }
     }
     tokoh = tokoh.filter(o => o.x > -90 && o.x < W + 90);
@@ -257,7 +258,7 @@ function gambar() {
   gambarGerobak(waktu, q, senang > 0, kru);
   for (const o of tokoh.filter(o => !o.lewat).sort((a, b) => a.y - b.y)) { gambarPembeli(o, waktu); if (o.bawa) benda(g, o.bawa, o.x + 24, o.y - 26, .6); }
   for (const o of tokoh) if (o.antre) { const p = o.antre, k = tata === 'sempit' && H < 560 && hari?.antre.indexOf(p) > 1 ? .68 : 1; g.save(); g.translate(o.x, o.y - 100); g.scale(k, k); balonPesan(0, 0, p.pesan, p.sabar / p.maks, p.dibuat ? 1 - p.dibuat.sisa / p.dibuat.lama : null); g.restore(); }
-  for (const o of tokoh) if (o.kata) balonKata(o.x, o.y - (o.lewat ? 84 : 100), o.kata);
+  for (const o of tokoh) if (o.kata) balonKata(o.x, o.y - (o.lewat ? o.naik ? 114 : 84 : 100), o.kata);
   if (q.cuaca === 'hujan') gambarHujan(waktu);
   if (jam > .6) { g.fillStyle = `rgba(255,110,60,${(jam - .6) * .35})`; g.fillRect(0, 0, W, H); }
   gambarTeks();
