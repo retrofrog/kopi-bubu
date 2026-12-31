@@ -213,7 +213,7 @@ function kejadian(a) {
   if (S.babak === 2) return kejadian2(a);
   const o = a.p && tokoh.find(o => o.id === a.p.id), pergi = (kata, x = {}) => o && Object.assign(o, { antre: null, pulang: true, arah: 1, kata, ...x });
   switch (a.k) {
-    case 'datang': tokoh.push({ id: a.p.id, tipe: a.p.tipe, warna: a.p.id % 2, x: W + 60, y: tempat(0, D.antreMaks).y, antre: a.p }); break;
+    case 'datang': tokoh.push({ id: a.p.id, tipe: a.p.tipe, warna: a.p.id % 2, x: W + 60, y: tempat(Math.max(0, hari.antre.indexOf(a.p)), D.antreMaks).y, antre: a.p }); break;
     case 'laku': BUNYI.laku(); senang = .8; if (o) apung(o.x, o.y - 186 - a.p.id % 3 * 22, '+' + rp(a.harga + a.tip), a.tip ? '#ffd042' : '#fff'); pergi(a.bintang >= 5 && Math.random() < .3 ? 'Enak sekali!' : a.lambat ? 'Agak lama, ya.' : null, { bawa: a.p.pesan }); break;
     case 'ngambek': BUNYI.buruk(); pergi('Terlalu lama!'); break;
     case 'mahal': lewat(a.tipe, 'Mahal sekali.'); break;
@@ -239,8 +239,8 @@ function maju(dt) { // dt dalam detik permainan
   if (hari && layar === 'main' && !langkahTutor()) {
     hari.langkah(dt); for (const a of hari.acara.splice(0)) kejadian(a);
     if (S.babak > 4) {} else if (S.babak === 4) gerak4(dt); else if (S.babak === 3) gerak3(dt); else if (S.babak === 2) gerak2(dt); else for (const o of tokoh) {
-      if (o.pulang) { o.y = o.lewat ? garisTanah() + 34 : tempat(0, D.antreMaks).y; o.x += o.arah * (o.lewat ? 95 : 130) * dt; o.jalan = true; continue; }
-      const u = tempat(hari.antre.indexOf(o.antre), D.antreMaks), dx = u.x - o.x, v = 330 * dt; o.y = u.y; o.jalan = Math.abs(dx) > 2; o.x += Math.abs(dx) < v ? dx : Math.sign(dx) * v;
+      if (o.pulang) { if (o.lewat) o.y = garisTanah() + 34; o.x += o.arah * (o.lewat ? 95 : 130) * dt; o.jalan = true; continue; }
+      const u = tempat(hari.antre.indexOf(o.antre), D.antreMaks), dx = u.x - o.x, dy = u.y - o.y, j = Math.hypot(dx, dy), v = 330 * dt; o.jalan = j > 2; o.kanan = o.jalan ? dx > 3 : !!u.kanan; if (j <= v) { o.x = u.x; o.y = u.y; } else { o.x += dx / j * v; o.y += dy / j * v; }
     }
     tokoh = tokoh.filter(o => o.x > -90 && o.x < W + 90);
     if (hari.selesai && (tertunda = (tertunda ?? .9) - dt / laju) <= 0) { tertunda = null; selesaiHari(); }
@@ -254,7 +254,7 @@ function gambar() {
   for (const o of tokoh) if (o.lewat) gambarPembeli(o, waktu, .84);
   if (S && adaLawan(S)) gambarLawan();
   gambarGerobak(waktu, q, senang > 0, kru);
-  for (const o of tokoh) if (!o.lewat) { gambarPembeli(o, waktu); if (o.bawa) benda(g, o.bawa, o.x + 24, o.y - 26, .6); }
+  for (const o of tokoh.filter(o => !o.lewat).sort((a, b) => a.y - b.y)) { gambarPembeli(o, waktu); if (o.bawa) benda(g, o.bawa, o.x + 24, o.y - 26, .6); }
   for (const o of tokoh) if (o.antre) { const p = o.antre; balonPesan(o.x, o.y - 100, p.pesan, p.sabar / p.maks, p.dibuat ? 1 - p.dibuat.sisa / p.dibuat.lama : null); }
   for (const o of tokoh) if (o.kata) balonKata(o.x, o.y - (o.lewat ? 84 : 100), o.kata);
   if (q.cuaca === 'hujan') gambarHujan(waktu);

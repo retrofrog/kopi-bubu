@@ -3,6 +3,7 @@ const DATA3 = {
   modal: 3500000, target: 60000000,
   lamaHari: 100, antreMaks: 6, lobiMaks: 4, acak: .22, tebakCuaca: .75,
   sewa: 4200000, naikSewa: .2, dendaSewa: .2,
+  harum: 4.3, // batas rating harian yang dihitung untuk Misi 6; harinya tidak harus berurutan
   kolom: 8, baris: 4,
 
   // dasar: jumlah rombongan per hari saat pamor 50. orang: kemungkinan ukuran rombongan. suka: pengaruh suasana terhadap kecocokan meja.
@@ -90,7 +91,7 @@ const DATA3 = {
     { nama: 'Acara perdana', tugas: 'Adakan acara yang berbeda sebanyak dua macam.', hadiah: 400000, tab: 'acara', ukur: 'acara', target: 2 },
     { nama: 'Rebut pelanggan', tugas: 'Capai pamor 65 pada dua jenis pelanggan.', hadiah: 600000, tab: 'pelanggan', ukur: 'pamor', target: 2 },
     { nama: 'Ruang penuh', tugas: 'Layani 65 rombongan dalam satu hari.', hadiah: 800000, tab: 'usaha', ukur: 'layani', target: 65 },
-    { nama: 'Kebanggaan kota', tugas: 'Capai rating 4,3.', hadiah: 1000000, tab: 'pelanggan', ukur: 'rating', target: 4.3 },
+    { nama: 'Kebanggaan kota', tugas: 'Tutup delapan hari dengan rating 4,3 atau lebih.', hadiah: 1000000, tab: 'pelanggan', ukur: 'harum', target: 8 },
     { nama: 'Cabang baru', tugas: 'Kumpulkan Rp60.000.000 untuk membuka cabang.', hadiah: 0, tab: 'usaha', ukur: 'uang', target: 60000000, rupiah: true },
   ],
 

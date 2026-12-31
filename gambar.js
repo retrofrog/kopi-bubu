@@ -26,15 +26,17 @@ function ukur(dekat = false) {
   W = b.width / Z; H = b.height / Z;
   const w = Math.round(b.width * R), h = Math.round(b.height * R); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
 }
-const tataGerobak = () => kios ? tataKios() : tata === 'dekat' ? { x: W / 2, y: H - Math.max(16, Math.min(H * .2, 110) - (H < 300 ? 36 : 0)) } : tata === 'sempit' ? { x: W / 2, y: H - Math.max(176, Math.min(230, H * .34)) } : { x: 176, y: H - 52 };
+const tataGerobak = () => kios ? tataKios() : tata === 'dekat' ? { x: W / 2, y: H - Math.max(16, Math.min(H * .2, 110) - (H < 300 ? 36 : 0)) } : tata === 'sempit' ? { x: W / 2 - 74, y: H - Math.max(176, Math.min(230, H * .34)) } : { x: 176, y: H - 52 };
 // Kios: bagian dapur, bar, dan kasir berjajar dari kiri ke kanan; antrean dimulai dari kasir.
 const tataKios = () => tata === 'dekat' ? { x: W / 2, y: H - Math.max(14, Math.min(H * .2, 120) - (H < 340 ? 46 : 0)) } : tata === 'sempit' ? { x: W / 2, y: H - Math.max(236, H * .4) } : { x: 218, y: H - 132 };
 function tempatMeja(i) {
-  const k = tataKios(); if (tata === 'sempit') return { x: 74 + i % 3 * 146, y: k.y + 78 + (i / 3 | 0) * 74 };
+  const k = tataKios(); if (tata === 'sempit') return { x: W / 2 - 158 + i % 3 * 112, y: k.y + 78 + (i / 3 | 0) * 74 };
   const x0 = k.x + 292, d = Math.min(150, (W - x0 - 60) / 2); return { x: x0 + i % 3 * d + (i > 2 ? 26 : 0), y: k.y + 2 + (i / 3 | 0) * 62 };
 }
+// Di ponsel tegak, dua orang pertama berdiri tepat di samping gerobak atau di depan kasir. Sisanya menyambung di bawah, dari kanan ke kiri.
 function tempat(i, muat) { // posisi antrean ke-i
-  if (kios) { const k = tataKios(); return tata === 'sempit' ? { x: W - 40 - i * Math.min(62, (W - 80) / muat), y: H - 12 } : { x: k.x + 128 + i * Math.min(88, (W - k.x - 170) / muat), y: H - 14 }; }
+  if (tata === 'sempit') { const k = tataGerobak(), x = kios ? k.x + 118 : k.x + 172, kanan = Math.min(W - 40, x + 78); return i < 2 ? { x: i ? kanan : x, y: k.y + (kios ? 66 : 14) } : { x: kanan - (i - 2) * Math.min(86, (kanan - 40) / Math.max(1, muat - 3)), y: H - (kios ? 12 : 16), kanan: true }; }
+  if (kios) { const k = tataKios(); return { x: k.x + 128 + i * Math.min(88, (W - k.x - 170) / muat), y: H - 14 }; }
   if (tata !== 'lebar') { const d = (W - 14) / muat; return { x: 7 + (i + .5) * d, y: H - 16 }; }
   const a = tataGerobak().x + 178; return { x: a + i * Math.min(116, (W - a - 48) / Math.max(1, muat - 1)), y: H - 26 };
 }
@@ -91,7 +93,7 @@ function gambarGerobak(t, S, senang, kru) {
   if (up.meja) benda(g, 'meja', x - 2.75 * U, y + 14, .82); if (up.bangku) benda(g, 'bangku', x + 2.7 * U, y + 6, .8);
 }
 function gambarLawan() { // gerobak Kopi Senin di kejauhan
-  const y = garisTanah() + 25, [x, k] = tata === 'lebar' ? [W - 150, .74] : tata === 'sempit' ? [W - 40, .58] : [W - 26, .56];
+  const y = garisTanah() + (tata === 'sempit' ? 4 : 25), [x, k] = tata === 'lebar' ? [W - 150, .74] : tata === 'sempit' ? [W - 62, .5] : [W - 26, .56];
   bayangan(x, y + 2, 2.5 * U * k); benda(g, 'gerobak-lawan', x, y, k); tulis(g, 'KOPI SENIN', x, y - .8 * U * k, 20 * k, TINTA, 900);
 }
 const BAGIAN_X = { dapur: -2.55, bar: -.1, kasir: 2.45 }; // letak tiap bagian di balik meja, dalam satuan Blender
@@ -116,7 +118,7 @@ function gambarHiasan(S) {
   const { x, y } = tataKios(), l = x - 4.75 * U, r = x + 4.75 * U; if (S.up.tanaman) { benda(g, 'tanaman', l, y + 6, .85); } if (S.up.kipas) benda(g, 'kipas', r - 4, y + 2, .85); if (S.up.musik) benda(g, 'musik', x - 3.6 * U, y - 4.42 * U, .62); if (S.up.wifi) benda(g, 'wifi', x + 3.6 * U, y - 4.42 * U, .62);
 }
 function gambarKiosSenin() { const y = garisTanah() + 3, x = tata === 'lebar' ? W - 118 : W - 22; benda(g, 'kios-senin', x, y, tata === 'lebar' ? .86 : .62); if (tata === 'lebar') { kotak(g, x - 54, y - 2.8 * U * .86, 108, 19, 5, '#6f5ba7'); tulis(g, 'KOPI SENIN', x, y - 2.8 * U * .86 + 10.5, 14, '#fff', 900); } }
-function gambarPembeli(o, t, k = 1) { bayangan(o.x, o.y, .62 * U * k); gambarOrang(o.tipe + o.warna, o.x, o.y, t, o.jalan ? 'jalan' : o.senang ? 'senang' : 'diam', !(o.pulang && o.arah > 0), k); }
+function gambarPembeli(o, t, k = 1) { bayangan(o.x, o.y, .62 * U * k); gambarOrang(o.tipe + o.warna, o.x, o.y, t, o.jalan ? 'jalan' : o.senang ? 'senang' : 'diam', !(o.pulang && o.arah > 0 || !o.pulang && o.kanan), k); }
 
 // ---------- balon ----------
 function balonPesan(x, y, menu, sabar, proses) { // proses: 0..1 kalau pesanannya sedang dibuat

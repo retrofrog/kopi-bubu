@@ -91,7 +91,7 @@ const K3 = (() => {
   function pilihMenu(S, m) { const i = S.menu.indexOf(m); if (i >= 0) { if (menuBagian(S, 'bar').length < 2 && MENU[m].bagian === 'bar') return false; S.menu.splice(i, 1); return true; } if (!S.resep[m] || S.menu.length >= slot(S)) return false; S.menu.push(m); return true; }
   const beliResep = (S, m) => !S.resep[m] && bayar(S, MENU[m].resep) && (S.resep[m] = true), beliUpgrade = (S, k) => { const h = E.upgrade[k].harga[tingkat(S, k)]; if (!h || !bayar(S, h)) return false; S.up[k] = tingkat(S, k) + 1; return true; };
   const rekrut = (S, k) => !S.orang[k].punya && bayar(S, E.orang[k].kontrak) && (S.orang[k].punya = true), biayaLatih = (S, k) => E.latih.harga * (1 + S.orang[k].latih), latih = (S, k, b) => { if (ahli(S, k, b) >= 5 || !bayar(S, biayaLatih(S, k))) return false; S.orang[k][b]++; S.orang[k].latih++; return true; };
-  const ukuran = { uang: S => S.uang, rating: S => S.rating, cocok: S => SEG.filter(g => terbaik(S, g) >= 75).length, pamor: S => SEG.filter(g => S.pamor[g] >= 65).length, acara: S => S.stat.acara.length };
+  const ukuran = { uang: S => S.uang, rating: S => S.rating, cocok: S => SEG.filter(g => terbaik(S, g) >= 75).length, pamor: S => SEG.filter(g => S.pamor[g] >= 65).length, acara: S => S.stat.acara.length, harum: S => S.stat.harum || 0 };
   const kemajuan = S => { const m = E.misi[S.misi - 1]; return [Math.min(m.target, (ukuran[m.ukur] || (S => S.stat[m.ukur]))(S)), m.target]; };
   function selesaikanMisi(S) { const a = []; while (S.misi < E.misi.length && kemajuan(S)[0] >= kemajuan(S)[1]) { const m = E.misi[S.misi - 1]; S.uang += m.hadiah; a.push(m); S.misi++; } return a; }
 
@@ -159,7 +159,7 @@ const K3 = (() => {
       const { S, catat: c } = this, upah = {}; let sisa = 0, totalUpah = 0; for (const m in this.stok) sisa += this.stok[m] * modal(S, m); const kembali = Math.round(sisa * E.sisa / 100) * 100, buang = Math.round(sisa - kembali); S.uang += kembali;
       for (const s of SIF) for (const b of BAG) for (const k of S.jadwal[s][b]) upah[k] = (upah[k] || 0) + gaji(S, k); for (const k in upah) totalUpah += upah[k]; S.uang -= Math.min(S.uang, totalUpah);
       const tempo = S.hari % 7 === 0, tagih = tagihan(S); let sewa = 0, telat = false; if (tempo) { S.minggu++; if (S.uang >= tagih) { S.uang -= sewa = tagih; S.tunggakan = 0; S.telat = 0; } else { telat = true; S.telat++; S.tunggakan = Math.round(tagih * (1 + E.dendaSewa) / 10000) * 10000; if (S.telat >= 2) S.bangkrut = true; } }
-      const st = S.stat, ac = terbuka(S, 'acara') ? S.acara : 'tanpa'; st.hari++; st.layani = Math.max(st.layani, c.rombongan); if (ac !== 'tanpa' && !st.acara.includes(ac)) st.acara.push(ac); S.acaraLalu = ac;
+      const st = S.stat, ac = terbuka(S, 'acara') ? S.acara : 'tanpa'; st.hari++; st.harum = (st.harum ?? (S.misi > 5 ? 5 : 0)) + (S.rating >= E.harum ? 1 : 0); /* simpanan lama belum menghitung harinya */ st.layani = Math.max(st.layani, c.rombongan); if (ac !== 'tanpa' && !st.acara.includes(ac)) st.acara.push(ac); S.acaraLalu = ac;
       for (const g of SEG) S.pamor[g] = batas(S.pamor[g] - .35 - (terbuka(S, 'lawan') && S.senin.segmen === g ? 1.1 : 0), 5, 100); // pamor perlahan turun jika tidak dirawat
       for (const k in S.orang) { const n = SIF.filter(s => BAG.some(b => S.jadwal[s][b].includes(k))).length, o = S.orang[k]; o.tenaga = k === 'bubu' ? 100 : batas(o.tenaga - n * E.tenaga.sif + (n === 1 ? 12 : n ? 0 : E.tenaga.istirahat), 0, 100); }
       S.total.rombongan += c.rombongan; S.total.omzet += c.omzet + c.tip; const nm = Object.keys(this.meja).length;

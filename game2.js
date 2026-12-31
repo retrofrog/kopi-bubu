@@ -134,7 +134,7 @@ function hud2() {
 function kejadian2(a) {
   const o = a.p && tokoh.find(o => o.id === a.p.id), pulang = (kata, x = {}) => o && Object.assign(o, { p: null, pulang: true, arah: 1, kata, ...x });
   switch (a.k) {
-    case 'datang': tokoh.push({ id: a.p.id, tipe: a.p.tipe, warna: a.p.id % 2, x: W + 60, y: tempat(0, E2.antreMaks).y, p: a.p }); break;
+    case 'datang': tokoh.push({ id: a.p.id, tipe: a.p.tipe, warna: a.p.id % 2, x: W + 60, y: tempat(Math.max(0, hari.antre.indexOf(a.p)), E2.antreMaks).y, p: a.p }); break;
     case 'bayar': BUNYI.laku(); if (o) apung(o.x, o.y - 150 - a.p.id % 3 * 20, '+' + rp(a.uang)); break;
     case 'saji':
       senang = .7; if (a.p.ingin) { const pakai = new Set(hari.duduk.map(p => p.kursi)); let i = 0; while (pakai.has(i)) i++; a.p.kursi = i; tokoh = tokoh.filter(q => q !== o); } else pulang(a.lambat ? 'Agak lama, ya.' : a.bintang > 4.2 && Math.random() < .25 ? 'Enak sekali!' : null, { bawa: a.p.pesan[0] }); break;
@@ -149,7 +149,7 @@ const tempatTunggu = i => { const k = tataKios(); return { x: k.x - 172 + i % 6 
 function gerak2(dt) {
   for (const o of tokoh) {
     if (o.pulang) { o.y = o.lewat ? garisTanah() + 30 : o.tetapY ?? o.y; o.x += o.arah * (o.lewat ? 95 : 140) * dt; o.jalan = true; continue; }
-    const i = hari.antre.indexOf(o.p), u = i >= 0 ? tempat(i, E2.antreMaks) : tempatTunggu(Math.max(0, hari.tunggu.indexOf(o.p))), dx = u.x - o.x, dy = u.y - o.y, j = Math.hypot(dx, dy), v = 340 * dt; o.jalan = j > 2; o.kanan = dx > 3; if (j <= v) { o.x = u.x; o.y = u.y; } else { o.x += dx / j * v; o.y += dy / j * v; }
+    const i = hari.antre.indexOf(o.p), u = i >= 0 ? tempat(i, E2.antreMaks) : tempatTunggu(Math.max(0, hari.tunggu.indexOf(o.p))), dx = u.x - o.x, dy = u.y - o.y, j = Math.hypot(dx, dy), v = 340 * dt; o.jalan = j > 2; o.kanan = o.jalan ? dx > 3 : !!u.kanan; if (j <= v) { o.x = u.x; o.y = u.y; } else { o.x += dx / j * v; o.y += dy / j * v; }
   }
   tokoh = tokoh.filter(o => o.x > -90 && o.x < W + 90);
 }
